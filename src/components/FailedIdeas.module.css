@@ -167,9 +167,8 @@
   text-decoration-color: var(--rule-strong);
 }
 
-/* No glide: one set of cards, scrolled by hand, turning without the spin. */
+/* No glide: the row is scrolled by hand, and cards turn without the spin. */
 @media (prefers-reduced-motion: reduce) {
-  .copy,
   .control {
     display: none;
   }

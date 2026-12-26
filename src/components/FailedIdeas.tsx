@@ -9,14 +9,16 @@ import styles from "./FailedIdeas.module.css";
 
 const SPEED = 32; // px per second
 const REST_AFTER_TOUCH = 3000; // ms the row waits after someone scrolls it
+const REST_AT_END = 1500; // ms before it turns round
 
 /* The row is a normal sideways scroller, so swiping, trackpads and the
-   keyboard all work. The glide only nudges scrollLeft, and a second copy of
-   the cards lets it wrap without a jump. */
+   keyboard all work. The glide only nudges scrollLeft: to the last card, a
+   short rest, then back. Each idea is on the page once. */
 export default function FailedIdeas() {
   const rowRef = useRef<HTMLUListElement>(null);
   const [playing, setPlaying] = useState(true);
   const [flipped, setFlipped] = useState<string | null>(null);
+  const directionRef = useRef(1);
   const hold = flipped !== null;
 
   useEffect(() => {
@@ -40,12 +42,15 @@ export default function FailedIdeas() {
         pos = row.scrollLeft;
         restUntil = now + REST_AFTER_TOUCH;
       }
-      const firstCopy = row.children[FAILED_IDEAS.length] as HTMLElement;
-      const loop = firstCopy.offsetLeft - (row.children[0] as HTMLElement).offsetLeft;
+      const end = row.scrollWidth - row.clientWidth;
       if (!inside && now > restUntil && !row.contains(document.activeElement)) {
-        pos += SPEED * dt;
-        if (pos >= loop) pos -= loop;
+        pos = Math.min(Math.max(pos + directionRef.current * SPEED * dt, 0), end);
         row.scrollLeft = pos;
+        const turn = pos >= end ? -1 : pos <= 0 ? 1 : directionRef.current;
+        if (turn !== directionRef.current) {
+          directionRef.current = turn;
+          restUntil = now + REST_AT_END;
+        }
       }
       frame = requestAnimationFrame(tick);
     };
@@ -86,20 +91,18 @@ export default function FailedIdeas() {
     };
   }, [playing, hold]);
 
-  const card = (idea: FailedIdea, copy: boolean) => {
-    const key = copy ? `${idea.id}-copy` : idea.id;
+  const card = (idea: FailedIdea) => {
     return (
       <li
-        key={key}
-        id={copy ? undefined : idea.id}
-        className={`${styles.card} ${copy ? styles.copy : ""}`}
-        aria-hidden={copy || undefined}
-        tabIndex={copy ? -1 : 0}
-        data-flipped={flipped === key || undefined}
+        key={idea.id}
+        id={idea.id}
+        className={styles.card}
+        tabIndex={0}
+        data-flipped={flipped === idea.id || undefined}
         onPointerUp={(e) => {
           // Hover does the flipping for a mouse; a tap does it on touch.
           if (e.pointerType !== "touch" || (e.target as HTMLElement).closest("a")) return;
-          setFlipped((current) => (current === key ? null : key));
+          setFlipped((current) => (current === idea.id ? null : idea.id));
         }}
       >
         <div className={styles.inner}>
@@ -125,7 +128,6 @@ export default function FailedIdeas() {
                 href={idea.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                tabIndex={copy ? -1 : undefined}
                 aria-label={`${idea.name} source`}
               >
                 Source
@@ -160,8 +162,7 @@ export default function FailedIdeas() {
       </div>
 
       <ul className={styles.row} ref={rowRef}>
-        {FAILED_IDEAS.map((idea) => card(idea, false))}
-        {FAILED_IDEAS.map((idea) => card(idea, true))}
+        {FAILED_IDEAS.map(card)}
       </ul>
     </section>
   );
