@@ -5,7 +5,7 @@ import WorkSuite from "@/components/WorkSuite";
 import ExperienceSuite from "@/components/ExperienceSuite";
 import LabSuite from "@/components/LabSuite";
 import FailedIdeas from "@/components/FailedIdeas";
-import Stack from "@/components/Stack";
+import Environment from "@/components/Environment";
 import About from "@/components/About";
 import Contact from "@/components/Contact";
 import styles from "./page.module.css";
@@ -23,7 +23,7 @@ export default function Home() {
         <WorkSuite />
         <LabSuite />
         <FailedIdeas />
-        <Stack />
+        <Environment />
         <About />
         <Contact />
       </main>

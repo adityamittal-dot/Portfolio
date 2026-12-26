@@ -2,105 +2,186 @@
   padding-block: clamp(56px, 7vw, 96px) 0;
 }
 
-.intro {
+.lead {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px 32px;
   margin-top: 20px;
+}
+
+.intro {
   max-width: 56ch;
   font-size: 17px;
   line-height: 1.55;
   color: var(--ink-2);
 }
 
-.ideas {
+.control {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  min-width: 92px;
+  height: 40px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 20px;
+  background: var(--bg);
+  box-shadow: var(--relief-sm);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: box-shadow 160ms ease;
+}
+
+.control:active {
+  box-shadow: var(--relief-in);
+}
+
+/* ─── The gliding row ──
+   Runs edge to edge. The vertical padding is room for the soft shadows,
+   which a scroller would otherwise cut off. */
+.row {
+  position: relative;
+  display: flex;
+  gap: 28px;
+  margin: 0;
+  padding: 32px max(var(--gutter), calc((100vw - var(--measure)) / 2)) 44px;
   list-style: none;
-  margin: 12px 0 0;
-  padding: 0;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
 }
 
-/* The bet reads first and largest; the outcome and the lesson sit side by
-   side under it, so the two can be compared. */
-.idea {
-  display: grid;
-  grid-template-columns: minmax(0, 260px) minmax(0, 1fr);
-  gap: 20px clamp(24px, 5vw, 72px);
-  padding-block: clamp(28px, 3.4vw, 40px);
-  border-bottom: 1px solid var(--rule);
+.row::-webkit-scrollbar {
+  display: none;
 }
 
-.head {
-  grid-row: span 2;
+.card {
+  flex: none;
+  width: min(348px, 82vw);
+  height: 372px;
+  border-radius: 22px;
+  perspective: 1400px;
+  scroll-margin-inline: var(--gutter);
 }
 
-.name {
+.card:focus-visible {
+  border-radius: 22px;
+}
+
+/* The list item keeps still and takes the hover; only the inside turns, so
+   the pointer never falls off a card halfway through its flip. */
+.inner {
+  position: relative;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 560ms var(--ease-out);
+}
+
+.face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 26px;
+  border-radius: 22px;
+  background: var(--bg);
+  box-shadow: var(--relief);
+  backface-visibility: hidden;
+}
+
+.back {
+  transform: rotateY(180deg);
+}
+
+.card[data-flipped] .inner,
+.card:focus-visible .inner,
+.card:has(a:focus-visible) .inner {
+  transform: rotateY(180deg);
+}
+
+@media (hover: hover) {
+  .card:hover .inner {
+    transform: rotateY(180deg);
+  }
+}
+
+.top {
   display: flex;
   align-items: center;
-  gap: 12px;
-  font-size: 22px;
-  letter-spacing: -0.025em;
-}
-
-.meta {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  margin: 8px 0 0 32px;
+  gap: 10px;
   font-size: 14px;
   color: var(--ink-3);
 }
 
-.meta a {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  min-height: 28px;
-  color: var(--ink);
-  font-weight: 500;
-  text-decoration: none;
-}
-
-.meta a:hover {
-  text-decoration: underline;
+.name {
+  margin-top: 22px;
+  font-size: 26px;
+  letter-spacing: -0.03em;
 }
 
 .bet {
-  max-width: 60ch;
-  font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
-  line-height: 1.45;
-  letter-spacing: -0.01em;
-}
-
-.result {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 20px clamp(24px, 4vw, 48px);
-  margin: 0;
-}
-
-.result dt {
-  font-size: 14px;
-  font-weight: 600;
-}
-
-.result dd {
-  margin: 6px 0 0;
-  max-width: 46ch;
-  font-size: 15px;
-  line-height: 1.55;
+  margin-top: 12px;
+  font-size: 16px;
+  line-height: 1.5;
   color: var(--ink-2);
 }
 
-.result .lesson {
+.hint {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: auto;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.back h4 {
+  font-size: 14px;
+  letter-spacing: -0.005em;
+}
+
+.back p {
+  margin: 6px 0 18px;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+
+.back .lesson {
+  margin-bottom: 0;
   color: var(--ink);
 }
 
-@media (max-width: 860px) {
-  .idea {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 16px;
+.back a {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 5px;
+  min-height: 32px;
+  margin-top: auto;
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration-color: var(--rule-strong);
+}
+
+/* No glide: one set of cards, scrolled by hand, turning without the spin. */
+@media (prefers-reduced-motion: reduce) {
+  .copy,
+  .control {
+    display: none;
   }
 }
 
-@media (max-width: 560px) {
-  .result {
-    grid-template-columns: minmax(0, 1fr);
+@media (max-width: 640px) {
+  .lead {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .row {
+    gap: 22px;
   }
 }

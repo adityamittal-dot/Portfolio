@@ -20,7 +20,7 @@
   text-decoration: none;
 }
 
-.row:hover .name {
+a.row:hover .name {
   text-decoration: underline;
   text-underline-offset: 0.22em;
 }
@@ -37,14 +37,6 @@
 
 .thumbImage {
   object-fit: cover;
-}
-
-.thumbText {
-  display: grid;
-  place-items: center;
-  background: var(--surface);
-  color: var(--ink-2);
-  font-size: 13px;
 }
 
 .text {
@@ -80,7 +72,7 @@
   transition: transform 200ms var(--ease-out);
 }
 
-.row:hover .open svg {
+a.row:hover .open svg {
   transform: translate(2px, -2px);
 }
 

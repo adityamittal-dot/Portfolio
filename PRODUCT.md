@@ -40,8 +40,8 @@ The personal portfolio of Aditya Mittal, a B.Tech CSE student at Jaypee Universi
 
 ## Evidence on Hand
 
-- Work: LLM Gateway (source only, shown with a figure from its own demo run), and LeadArrives, Canopy, MedVault, Pacemark and NexDev (live, with screenshots in `public/work/`).
-- Lab: Stack Animated, lorevid, the ListenBrainz patch (open pull request), flurr, salvo-oss and dsa-sheet-cpp.
+- Work: LeadArrives, Canopy, MedVault, Pacemark and NexDev, all live, with screenshots in `public/work/`.
+- Lab: lorevid, volley, salvo-oss and dsa-sheet-cpp. volley has no link: its repository lists the people it wrote to.
 - Failed ideas: x-autopilot, Chabi, Ladderline, leadsmith, Late Night History TV and "Your Life as a…". Outcomes come from each repository; keep them factual, with no lead, pricing or customer details.
 - Experience:
   - SpringEdge, Trainee Software Engineer (Intern), Oct 2026 to now. Only publicly released work is described. Never add internal tools, client names, message volumes, credits, partner talks or unreleased products.

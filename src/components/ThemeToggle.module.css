@@ -13,7 +13,6 @@
 
 .toggle:hover {
   color: var(--ink);
-  background: var(--surface);
 }
 
 .toggle:active {

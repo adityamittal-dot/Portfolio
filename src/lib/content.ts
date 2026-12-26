@@ -24,11 +24,11 @@ export const HEADLINE_ASSERTIONS: HeadlineAssertion[] = [
     evidence: "#springedge",
   },
   {
-    numeral: "0",
-    numeralLabel: "0",
-    claim: "False alarms in 600,000 healthy test requests from a circuit breaker that watches answer quality, not HTTP errors.",
-    source: "LLM Gateway, 2026",
-    evidence: "#llm-gateway",
+    numeral: "10",
+    numeralLabel: "10",
+    claim: "Languages Canopy parses in one pass to map a repository down to its call graph.",
+    source: "Canopy, 2026",
+    evidence: "#canopy",
   },
   {
     numeral: "96→2",
@@ -48,32 +48,13 @@ export interface Project {
   area: string;
   dates: string;
   href: string;
-  /** Projects without a screenshot supply their own figure in WorkSuite. */
-  image?: string;
-  imageAlt?: string;
+  image: string;
+  imageAlt: string;
   /** "contain" for screenshots whose shape isn't 16:10, so nothing is cropped away. */
   imageFit?: "cover" | "contain";
-  live: boolean;
 }
 
 export const PROJECTS: Project[] = [
-  {
-    id: "llm-gateway",
-    title: "LLM Gateway",
-    summary:
-      "One API in front of several LLM providers, with a circuit breaker that notices when a provider starts giving worse answers with 200 OK.",
-    steps: [
-      "Moves traffic to a backup when answer quality drops, then sends a few test requests back until the provider recovers",
-      "Caught every injected quality fault at full severity, a model quantization swap within 6 requests",
-      "Adds 1.3 ms at the median and 2.1 ms at p99 to an unloaded request",
-      "Local build with 94 tests; the AWS deploy is the next step",
-    ],
-    tags: ["Python", "FastAPI", "Redis", "PostgreSQL", "OpenTelemetry"],
-    area: "AI infrastructure",
-    dates: "Oct 2026",
-    href: "https://github.com/adityamittal-dot/llm-gateway",
-    live: false,
-  },
   {
     id: "leadarrives",
     title: "LeadArrives",
@@ -91,7 +72,6 @@ export const PROJECTS: Project[] = [
     href: "https://leadarrives.pages.dev",
     image: "/work/leadarrives.webp",
     imageAlt: "LeadArrives landing page: a marble run showing the stops a test lead passes through",
-    live: true,
   },
   {
     id: "canopy",
@@ -109,7 +89,6 @@ export const PROJECTS: Project[] = [
     href: "https://canopy-v7hb.onrender.com/analyze/",
     image: "/work/canopy.webp",
     imageAlt: "Canopy landing page: read the structure before you read the code",
-    live: true,
   },
   {
     id: "medvault",
@@ -128,7 +107,6 @@ export const PROJECTS: Project[] = [
     image: "/work/medvault.webp",
     imageAlt: "MedVault dashboard showing lab report, analysis and note counts",
     imageFit: "contain",
-    live: true,
   },
   {
     id: "pacemark",
@@ -146,7 +124,6 @@ export const PROJECTS: Project[] = [
     href: "https://adityamittal-dot.github.io/pacemark/",
     image: "/work/pacemark.webp",
     imageAlt: "Pacemark highlighting a word in a two-column PDF at 280 WPM",
-    live: true,
   },
   {
     id: "nexdev",
@@ -164,7 +141,6 @@ export const PROJECTS: Project[] = [
     href: "https://nex-m7gjfpkrv-adityamittal-dots-projects.vercel.app",
     image: "/work/nexdev.webp",
     imageAlt: "NexDev Academy landing page with course stats",
-    live: true,
   },
 ];
 
@@ -247,55 +223,32 @@ export interface LabItem {
   id: string;
   name: string;
   description: string;
-  image?: string;
-  /** Shown in the cover's place when there is no picture. */
-  coverText?: string;
-  href: string;
-  linkLabel: string;
+  image: string;
+  /** Left out when there is no page fit to send a visitor to. */
+  href?: string;
 }
 
 export const LAB: LabItem[] = [
-  {
-    id: "stack-animated",
-    name: "Stack Animated",
-    description:
-      "A YouTube channel that animates how software works, such as Raft or docker run. Scripts, fact checks, narration, animation and upload run as one pipeline.",
-    href: "https://www.youtube.com/@StackAnimated",
-    linkLabel: "Watch",
-    image: "/lab/stack-animated.webp",
-  },
   {
     id: "lorevid",
     name: "lorevid",
     description:
       "The pipeline behind an anime theory channel: 245 videos and 345,000 views by December 2026. It voices, edits, renders and uploads on GitHub Actions.",
     href: "https://github.com/adityamittal-dot/lorevid",
-    linkLabel: "Source",
     image: "/lab/lorevid.webp",
   },
   {
-    id: "listenbrainz",
-    name: "ListenBrainz patch",
+    id: "volley",
+    name: "volley",
     description:
-      "Long player links returned a 502. I traced it to nginx sending the query string to uWSGI twice, past its 8 KB buffer. The fix is open and waiting for review.",
-    href: "https://github.com/metabrainz/listenbrainz-server/pull/4157",
-    linkLabel: "Pull request",
-    coverText: "PR #4157",
-  },
-  {
-    id: "flurr",
-    name: "flurr",
-    description: "A one-page shop window for a handmade crochet brand, with colours and textures cut from its own logo.",
-    href: "https://flurr.pages.dev",
-    linkLabel: "Visit",
-    image: "/lab/flurr.webp",
+      "Finds startups that are hiring, works out who to write to, and sends each one a short, researched email. It ran on a GitHub Actions schedule, and 41 of the 323 companies it wrote to replied.",
+    image: "/lab/volley.webp",
   },
   {
     id: "salvo-oss",
     name: "salvo-oss",
     description: "Job discovery, fit-scoring and resume tailoring that runs without an account.",
     href: "https://github.com/adityamittal-dot/salvo-oss",
-    linkLabel: "Source",
     image: "/lab/salvo-oss.webp",
   },
   {
@@ -303,7 +256,6 @@ export const LAB: LabItem[] = [
     name: "dsa-sheet-cpp",
     description: "A 291-problem, 12-week DSA tracker with curated resources and per-problem notes.",
     href: "https://github.com/adityamittal-dot/DSA-Sheet-Cpp",
-    linkLabel: "Source",
     image: "/lab/dsa-sheet-cpp.webp",
   },
 ];
@@ -376,78 +328,130 @@ export const FAILED_IDEAS: FailedIdea[] = [
   },
 ];
 
-/** Work that a skill can point to. Every id is an anchor on the page. */
-export const PROOF_LABELS: Record<string, string> = {
-  springedge: "SpringEdge",
-  basepair: "Basepair",
-  "llm-gateway": "LLM Gateway",
-  leadarrives: "LeadArrives",
-  canopy: "Canopy",
-  medvault: "MedVault",
-  pacemark: "Pacemark",
-  nexdev: "NexDev",
-  "stack-animated": "Stack Animated",
-  lorevid: "lorevid",
-};
+/** The columns of the coverage matrix: everything on this page that shows a skill in use. */
+export const COVERAGE_COLUMNS: { id: string; label: string; anchor?: string }[] = [
+  { id: "springedge", label: "SpringEdge" },
+  { id: "leadarrives", label: "LeadArrives" },
+  { id: "medvault", label: "MedVault" },
+  { id: "canopy", label: "Canopy" },
+  { id: "nexdev", label: "NexDev" },
+  { id: "pacemark", label: "Pacemark" },
+  { id: "portfolio", label: "This site", anchor: "top" },
+  { id: "x-autopilot", label: "x-autopilot" },
+  { id: "lorevid", label: "lorevid" },
+];
+
+export interface CoverageRow {
+  skill: string;
+  /** Column ids where this skill is actually in use, per the work described on this page. */
+  in: string[];
+}
 
 /**
- * Skills against the work that proves them. A skill with no work to point to
- * goes in ALSO_USED instead of getting an invented link.
+ * Skills against the work that proves them. Every mark traces back to a
+ * project's own tags or description, or the experience entry, above. A skill
+ * with no mark to give lives in TOOLBOX instead of getting an invented one.
  */
-export const STACK: { layer: string; rows: { skill: string; in: string[] }[] }[] = [
+export const COVERAGE: { layer: string; rows: CoverageRow[] }[] = [
   {
-    layer: "Frontend",
+    layer: "frontend",
     rows: [
-      { skill: "React", in: ["leadarrives", "medvault", "nexdev", "stack-animated"] },
-      { skill: "TypeScript", in: ["springedge", "leadarrives", "medvault", "stack-animated"] },
-      { skill: "JavaScript", in: ["springedge", "pacemark", "nexdev"] },
-      { skill: "Chrome extensions", in: ["springedge", "pacemark"] },
+      { skill: "React", in: ["leadarrives", "medvault", "nexdev", "portfolio"] },
+      { skill: "TypeScript", in: ["springedge", "leadarrives", "medvault", "portfolio"] },
+      { skill: "Next.js", in: ["portfolio"] },
+      { skill: "JavaScript", in: ["springedge", "nexdev", "pacemark", "x-autopilot"] },
+      { skill: "HTML & CSS Modules", in: ["portfolio"] },
+      { skill: "PWA, offline service worker", in: ["pacemark"] },
+      { skill: "Chrome extension (MV3)", in: ["springedge", "pacemark"] },
     ],
   },
   {
-    layer: "Backend",
+    layer: "backend",
     rows: [
-      { skill: "Python", in: ["springedge", "llm-gateway", "canopy", "medvault", "lorevid"] },
-      { skill: "Django", in: ["basepair", "canopy", "medvault"] },
-      { skill: "FastAPI", in: ["llm-gateway"] },
-      { skill: "Node.js, Express", in: ["springedge", "nexdev"] },
-      { skill: "PHP", in: ["springedge"] },
-      { skill: "Java", in: ["springedge"] },
+      { skill: "Python", in: ["springedge", "medvault", "canopy", "lorevid"] },
+      { skill: "Django", in: ["medvault", "canopy"] },
+      { skill: "Django REST Framework", in: ["medvault"] },
+      { skill: "Node.js", in: ["springedge", "nexdev", "x-autopilot"] },
+      { skill: "Express", in: ["nexdev"] },
+      { skill: "PHP, Java", in: ["springedge"] },
+      { skill: "JWT auth", in: ["medvault", "nexdev"] },
     ],
   },
   {
-    layer: "Data",
+    layer: "ai",
     rows: [
-      { skill: "PostgreSQL", in: ["llm-gateway", "medvault", "canopy"] },
-      { skill: "Redis", in: ["llm-gateway"] },
+      { skill: "Gemini API", in: ["medvault", "canopy"] },
+      { skill: "Schema-constrained output", in: ["medvault"] },
+      { skill: "Grounded chat", in: ["canopy"] },
+      { skill: "tree-sitter parsing", in: ["canopy"] },
+      { skill: "Claude Code, headless", in: ["x-autopilot", "lorevid"] },
+      { skill: "Text-to-speech (Kokoro)", in: ["lorevid"] },
+      { skill: "AI image generation", in: ["lorevid"] },
+    ],
+  },
+  {
+    layer: "data",
+    rows: [
+      { skill: "PostgreSQL", in: ["medvault"] },
       { skill: "MongoDB", in: ["nexdev"] },
       { skill: "Cloudflare D1", in: ["leadarrives"] },
     ],
   },
   {
-    layer: "AI",
+    layer: "infra",
     rows: [
-      { skill: "Gemini API", in: ["medvault", "canopy"] },
-      { skill: "LLM routing, evaluation", in: ["llm-gateway"] },
-      { skill: "tree-sitter", in: ["canopy"] },
-      { skill: "Text to speech (Kokoro)", in: ["stack-animated", "lorevid"] },
+      { skill: "Docker", in: ["springedge", "nexdev"] },
+      { skill: "Cloudflare Workers", in: ["leadarrives"] },
+      { skill: "Vercel", in: ["medvault", "nexdev"] },
+      { skill: "Static export + CDN", in: ["portfolio"] },
+      { skill: "GitHub Actions pipelines", in: ["springedge", "pacemark", "x-autopilot", "lorevid"] },
+      { skill: "ffmpeg video rendering", in: ["lorevid"] },
+      { skill: "Third-party APIs (YouTube, Buffer)", in: ["x-autopilot", "lorevid"] },
     ],
   },
   {
-    layer: "Testing and infra",
+    layer: "quality",
     rows: [
-      { skill: "Playwright, SonarQube", in: ["basepair"] },
-      { skill: "Docker", in: ["springedge", "llm-gateway", "nexdev"] },
-      { skill: "GitHub Actions", in: ["springedge", "pacemark", "lorevid", "stack-animated"] },
-      { skill: "Cloudflare Workers", in: ["leadarrives"] },
-      { skill: "OpenTelemetry", in: ["llm-gateway"] },
+      { skill: "Zod validation", in: ["nexdev"] },
+      { skill: "WCAG AA, reduced motion", in: ["portfolio"] },
     ],
   },
 ];
 
-/** Used in study or at work, with nothing public on this page to point to. */
-export const ALSO_USED = [
-  "C/C++", "SQL", "Next.js", "Tailwind CSS", "Temporal", "Sentry", "AWS (EC2, S3, Lambda, RDS)", "Kubernetes", "Terraform",
+/** Studied and practised, and queued for upcoming projects: nothing public on this page uses them yet. */
+export const TOOLBOX: { group: string; tools: string[] }[] = [
+  { group: "languages", tools: ["C/C++", "SQL"] },
+  { group: "frontend", tools: ["shadcn/ui", "Tailwind", "SCSS", "EJS"] },
+  { group: "backend", tools: ["OAuth 2.0", "Temporal"] },
+  { group: "ai", tools: ["Claude API", "Model Context Protocol"] },
+  { group: "testing", tools: ["Playwright E2E", "SonarQube", "Sentry", "Visual regression"] },
+  {
+    group: "aws",
+    tools: [
+      "S3", "Lambda", "RDS", "EC2", "IAM", "CloudWatch", "EKS", "ECS", "CloudFront", "SQS", "SNS",
+      "DynamoDB", "API Gateway", "VPC", "ELB", "CloudFormation", "CDK", "Secrets Manager", "Parameter Store",
+    ],
+  },
+  { group: "devops", tools: ["Kubernetes", "Terraform", "Docker Compose", "CI/CD", "npm workspaces", "Postman", "Linux/Bash"] },
+];
+
+export const AI_PRACTICE: { title: string; body: string }[] = [
+  {
+    title: "Code review and debugging",
+    body: "Reviewing diffs, tracing regressions and validating edge cases before merge.",
+  },
+  {
+    title: "AI-native product development",
+    body: "Building tools with LLMs as core infrastructure rather than a bolt-on feature.",
+  },
+  {
+    title: "Workflow automation",
+    body: "Scripting routine engineering tasks: test scaffolding, data validation, deploy checks.",
+  },
+  {
+    title: "Prompt and context engineering",
+    body: "Structuring prompts and tool integrations for reliable, repeatable output.",
+  },
 ];
 
 /** Everything the console's `test` command reports. */

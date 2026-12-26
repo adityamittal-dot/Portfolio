@@ -23,7 +23,7 @@ const SECTIONS: Section[] = [
   { id: "work", blurb: `Work: ${PROJECTS.map((p) => p.title).join(", ")}.` },
   { id: "lab", blurb: `Lab: ${LAB.map((l) => l.name).join(", ")}.` },
   { id: "failed", blurb: `Failed ideas: ${FAILED_IDEAS.map((f) => f.name).join(", ")}.` },
-  { id: "stack", blurb: "Stack: each skill, and where I used it." },
+  { id: "stack", blurb: "Stack: what the work runs on, and where it's proven." },
   { id: "about", blurb: "About." },
   { id: "contact", blurb: `Contact: ${EMAIL}` },
 ];
@@ -157,7 +157,7 @@ const COMMANDS: Command[] = [
   {
     name: "skills",
     hint: "list core skills",
-    run: () => ({ output: "Python · TypeScript · React · Django · FastAPI · PostgreSQL · PHP · Playwright" }),
+    run: () => ({ output: "Python · TypeScript · React · Django · Node.js · PostgreSQL · PHP · Playwright" }),
   },
   {
     name: "test",

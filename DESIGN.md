@@ -237,11 +237,11 @@ A near-achromatic report palette with one saturated signal that means "proven".
 
 ## Layout
 
-A single centred column with a 1200px measure and a fluid gutter (16px on phones, 40px at most). The sticky toolbar is 60px. Below 980px the anchor tabs move to a second 44px row that scrolls sideways, and the scroll offset grows to match.
+A single centred column with a 1200px measure and a fluid gutter (16px on phones, 40px at most). The sticky toolbar is 60px and floats 12px below the top edge.
 
 Sections follow report order: run header, then the suites (Experience, Work, Lab, Failed ideas, Stack), then About and Contact. Each suite opens with a header row: title on the left, a short plain note on the right, with a strong hairline beneath. Section spacing is fluid (56–96px) and rows inside a suite breathe at 32–48px.
 
-Grids are asymmetric: the run header is 7fr / 5fr (copy / mascot); Work cases are text plus a 520px attachment; Experience is a 300px sticky fact column beside the wide work column; Lab rows are a dense three-column line (cover, text, link); Failed ideas put the name beside the bet, with outcome and lesson side by side below it. Every multi-column layout collapses to one column by 960px or earlier.
+Grids are asymmetric: the run header is 7fr / 5fr (copy / mascot); Work cases are text plus a 520px attachment; Experience is a 300px sticky fact column beside the wide work column; Lab rows are a dense three-column line (cover, text, link); Failed ideas are a full-width gliding row of cards. Every multi-column layout collapses to one column by 960px or earlier.
 
 ## Elevation & Depth
 
@@ -251,6 +251,8 @@ Mostly flat, with depth from tone and hairlines. The ground is paper; a card is 
 - **Sheet** (`0 1px 2px rgb(21 23 26 / 0.06), 0 8px 24px -12px rgb(21 23 26 / 0.18)`): screenshot attachments.
 - **Overlay** (`0 2px 6px rgb(21 23 26 / 0.08), 0 24px 60px -20px rgb(21 23 26 / 0.35)`): the command console only.
 - In dark mode the same two roles use black at higher opacity (0.4/0.6 and 0.45/0.75).
+
+- **Relief** (`--relief`, `--relief-sm`, `--relief-in`): a paired light and dark shadow on the page colour. Only the toolbar, the failed-idea cards and the glide button use it. Text and icons never rely on it for contrast.
 
 ### Named Rules
 **The Rules Before Cards Rule.** A row on a hairline is the default container. A card is only earned by an object that is a document in its own right: an attachment, the trace figure or the console.
@@ -277,15 +279,15 @@ Two weights in one family, confident and plain.
 ### Cards / Containers
 - **Report row (default):** no fill, and a 1px hairline under each row. A suite's first row sits under a strong hairline.
 - **Mascot:** the page's one character, a blobatar generated from the GitHub handle `adityamittal-dot` with hue locked to 150 so it wears pass-green. Eyes track the pointer through blobatar's gaze layer (travel 3.5, settle 80ms); the body leans toward it on a time-based spring (stiffness 210, damping 26, max 22px shift and 7deg tilt) over a contact shadow that slides with the lean. Layout is cached and read only on scroll or resize. Everything stands down under reduced motion and on touch-only devices, where blobatar's idle breathing and blinking carry it alone.
-- **Stack:** grouped rows, each skill beside links to the work that uses it, in two columns that become one. Skills with nothing public to show go in one "Also used" sentence.
-- **Breaker figure:** a small table with an inline share bar per row; neutral for the primary provider, pass-green for the backup, with both counts printed.
+- **Coverage matrix (Stack):** skills down the side, the work across the top, a pass-green mark where that work uses the skill, a faint dot where it does not, and a count with a small meter. Hovering tints the row and column. Under 640px each skill lists the work by name. Skills with no public project go to the toolbox list.
+- **Failed-idea card:** 348 by 372px, 22px radius, raised relief. The front holds the bet; hover, focus or a tap turns it to the outcome and the lesson. The row glides at 32px a second, pauses under the pointer, has a pause button, and stays still under reduced motion.
 - **Screenshot:** 10px radius, hairline ring and soft shadow, 16:10, scaling to 1.02 on hover. No title bar.
 - **Trace figure:** sheet, 12px radius, hairline inset ring and no cast shadow.
 
 ### Navigation
-- **Toolbar:** sticky, paper-toned, with a hairline that appears only after scroll. It holds the name (600, 15px), anchor tabs with mono counts, then console, GitHub, theme and a compact resume button.
-- **Tabs:** 34px, ink-secondary, and sheet on hover. The active tab gets a 2px ink bar on the toolbar's baseline, like a report's status filter.
-- **Mobile:** tabs move to their own sideways-scrolling row with edge fades, and the console trigger is hidden on touch devices.
+- **Toolbar:** one raised bar, 60px, floating 12px below the top edge. Name on the left, section tabs in the middle, console, GitHub, theme and a filled resume button on the right.
+- **Tabs:** 38px, ink-secondary. The active section is a pressed-in marker that slides between tabs.
+- **Below 1080px:** the tabs move into a menu that opens under the bar and closes on a choice, an outside tap or Escape.
 
 ### Status Mark (signature)
 A 20px (or 28px) circle: a check for passed, three dots in ink for in progress, a cross for failed. Labelled for assistive tech.
@@ -318,5 +320,5 @@ One clock: a 160ms tick with a 300ms start. On load the three headline assertion
 - **Don't** put kickers or eyebrows above headings; a suite header's meta sits on the right of its rule.
 - **Don't** wrap content in card stacks; nested cards and bordered tiles for every item break the report.
 - **Don't** add an avatar, portrait, hero glow or dark-by-default "developer" hero.
-- **Don't** animate the command console open or closed, and don't add a second choreographed moment to the load run.
+- **Don't** animate the command console open or closed, and don't add a second choreographed moment to the load run. The failed-idea row is the one continuous motion.
 - **Don't** introduce fonts other than Archivo and Martian Mono (Geist was removed as an overused default).

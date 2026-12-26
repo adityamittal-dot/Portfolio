@@ -21,7 +21,7 @@ SIGNATURE: On load the run plays once: the assertions tick from pending to passe
 FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance
 
 ## Revision, December 2026
-Order is now Experience, Work, Lab, Failed ideas, Stack, About, Contact. Invented spec file names, per-bullet ticks, the coverage matrix and the generic AI-practice cards were removed. Fail-red replaced skip-amber.
+Order is now Experience, Work, Lab, Failed ideas, Stack, About, Contact. Invented spec file names and per-bullet ticks were removed. Failed ideas are gliding flip cards, and soft relief is limited to the toolbar and those cards. Fail-red replaced skip-amber.
 
 ## Constraints
 Static export only. Both themes stay working. The command palette (/ and Cmd/Ctrl+K) and the console greeting are kept. No invented metrics or timings: illustrative timing is labelled, while call counts are real. No placeholders or dead links.

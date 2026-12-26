@@ -21,7 +21,7 @@
 .side {
   align-self: start;
   position: sticky;
-  top: calc(var(--toolbar-h) + 24px);
+  top: calc(var(--toolbar-total) + 24px);
 }
 
 .company {

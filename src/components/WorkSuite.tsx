@@ -1,7 +1,6 @@
 import Image from "next/image";
 import { ArrowUpRight } from "@phosphor-icons/react/dist/ssr";
 import SuiteHeader from "./SuiteHeader";
-import BreakerFigure from "./BreakerFigure";
 import { PROJECTS } from "@/lib/content";
 import styles from "./WorkSuite.module.css";
 
@@ -12,7 +11,7 @@ export default function WorkSuite() {
         <SuiteHeader
           id="work"
           title="Work"
-          note={`${PROJECTS.length} projects, ${PROJECTS.filter((p) => p.live).length} live`}
+          note={`${PROJECTS.length} projects, all live`}
         />
 
         <ol className={styles.cases}>
@@ -50,31 +49,27 @@ export default function WorkSuite() {
                     rel="noopener noreferrer"
                     className={styles.link}
                   >
-                    {project.live ? "Open live site" : "View source"}
+                    Open live site
                     <ArrowUpRight size={14} weight="bold" aria-hidden="true" />
                   </a>
                 </div>
               </div>
 
-              {project.image ? (
-                <a
-                  href={project.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={`${styles.shot} ${project.imageFit === "contain" ? styles.shotContain : ""}`}
-                  tabIndex={-1}
-                >
-                  <Image
-                    src={project.image}
-                    alt={project.imageAlt ?? ""}
-                    fill
-                    sizes="(max-width: 860px) 100vw, 520px"
-                    className={styles.image}
-                  />
-                </a>
-              ) : (
-                <BreakerFigure />
-              )}
+              <a
+                href={project.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`${styles.shot} ${project.imageFit === "contain" ? styles.shotContain : ""}`}
+                tabIndex={-1}
+              >
+                <Image
+                  src={project.image}
+                  alt={project.imageAlt}
+                  fill
+                  sizes="(max-width: 860px) 100vw, 520px"
+                  className={styles.image}
+                />
+              </a>
             </li>
           ))}
         </ol>
