@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Archivo, Martian_Mono } from "next/font/google";
+import { GITHUB_URL, LINKEDIN_URL, SITE_URL } from "@/lib/profile";
 import "./globals.css";
 
 // Archivo: a sturdy grotesque with a width axis, closer to the type of a
@@ -21,33 +22,40 @@ const martianMono = Martian_Mono({
 
 const TITLE = "Aditya Mittal | Full-stack engineer";
 const DESCRIPTION =
-  "Aditya Mittal, a full-stack engineer who makes AI features hold up: React, Django, AI integrations, and the parts that break under load.";
+  "Full-stack engineer who makes AI features hold up. Currently building SMS and WhatsApp integrations at SpringEdge. Projects, internships and failed ideas.";
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
+  alternates: { canonical: "/" },
   title: TITLE,
   description: DESCRIPTION,
-  keywords: [
-    "Aditya Mittal",
-    "full stack engineer",
-    "React developer",
-    "Django developer",
-    "AI integrations",
-    "SDET",
-  ],
   robots: {
     index: true,
     follow: true,
   },
   openGraph: {
     type: "website",
+    url: "/",
+    images: [{ url: "/og.png", width: 1200, height: 630, alt: TITLE }],
     title: TITLE,
     description: DESCRIPTION,
   },
   twitter: {
-    card: "summary",
+    card: "summary_large_image",
     title: TITLE,
     description: DESCRIPTION,
+    images: ["/og.png"],
   },
+};
+
+const PERSON_JSON_LD = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "Aditya Mittal",
+  url: SITE_URL,
+  jobTitle: "Trainee Software Engineer",
+  worksFor: { "@type": "Organization", name: "SpringEdge", url: "https://www.springedge.com" },
+  sameAs: [GITHUB_URL, LINKEDIN_URL],
 };
 
 export const viewport: Viewport = {
@@ -77,6 +85,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(PERSON_JSON_LD).replace(/</g, "\\u003c") }}
+        />
       </head>
       <body>{children}</body>
     </html>

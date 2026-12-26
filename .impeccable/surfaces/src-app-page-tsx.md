@@ -20,5 +20,8 @@ FORM: The Test Report, #5 on the ordered grounded list (datasheet, postmortem, o
 SIGNATURE: On load the run plays once: the assertions tick from pending to passed on one clock and the counts settle. It is fully rendered without JS and with reduced motion. The 96→2 trace waterfall collapses 96 sequential spans into 2 when it scrolls into view.
 FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance
 
+## Revision, December 2026
+Order is now Experience, Work, Lab, Failed ideas, Stack, About, Contact. Invented spec file names, per-bullet ticks, the coverage matrix and the generic AI-practice cards were removed. Fail-red replaced skip-amber.
+
 ## Constraints
 Static export only. Both themes stay working. The command palette (/ and Cmd/Ctrl+K) and the console greeting are kept. No invented metrics or timings: illustrative timing is labelled, while call counts are real. No placeholders or dead links.

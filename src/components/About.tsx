@@ -12,11 +12,11 @@ export default function About() {
             I started in frontend work and drifted toward the parts that break under load.
           </p>
           <p className={styles.text}>
-            Lately that means putting AI inside products that have to stay honest: MedVault keeps
-            Gemini inside a strict JSON schema, and Canopy grounds its chat in a repository&apos;s real
-            call graph. On the job, it meant chasing an OAuth race condition down to DB-level row
-            locking. Outside work: the TMP club, where I ran coding contests and mentored peers, and
-            Omega LEO Club community work.
+            In my own projects that means keeping AI on a short lead: MedVault holds Gemini to a strict
+            JSON schema, and Canopy&apos;s chat can only talk about a repository&apos;s real call graph. At
+            work it has meant chasing an OAuth race down to row-level locks, and making sure a customer
+            never gets the same message twice. At college I ran coding contests and mentored juniors in
+            the TMP club, and helped with Omega LEO Club&apos;s community work.
           </p>
           <dl className={styles.facts}>
             <div>

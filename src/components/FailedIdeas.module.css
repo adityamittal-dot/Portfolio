@@ -1,0 +1,106 @@
+.section {
+  padding-block: clamp(56px, 7vw, 96px) 0;
+}
+
+.intro {
+  margin-top: 20px;
+  max-width: 56ch;
+  font-size: 17px;
+  line-height: 1.55;
+  color: var(--ink-2);
+}
+
+.ideas {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+}
+
+/* The bet reads first and largest; the outcome and the lesson sit side by
+   side under it, so the two can be compared. */
+.idea {
+  display: grid;
+  grid-template-columns: minmax(0, 260px) minmax(0, 1fr);
+  gap: 20px clamp(24px, 5vw, 72px);
+  padding-block: clamp(28px, 3.4vw, 40px);
+  border-bottom: 1px solid var(--rule);
+}
+
+.head {
+  grid-row: span 2;
+}
+
+.name {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 22px;
+  letter-spacing: -0.025em;
+}
+
+.meta {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 8px 0 0 32px;
+  font-size: 14px;
+  color: var(--ink-3);
+}
+
+.meta a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 28px;
+  color: var(--ink);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.meta a:hover {
+  text-decoration: underline;
+}
+
+.bet {
+  max-width: 60ch;
+  font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
+  line-height: 1.45;
+  letter-spacing: -0.01em;
+}
+
+.result {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px clamp(24px, 4vw, 48px);
+  margin: 0;
+}
+
+.result dt {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.result dd {
+  margin: 6px 0 0;
+  max-width: 46ch;
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--ink-2);
+}
+
+.result .lesson {
+  color: var(--ink);
+}
+
+@media (max-width: 860px) {
+  .idea {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+}
+
+@media (max-width: 560px) {
+  .result {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

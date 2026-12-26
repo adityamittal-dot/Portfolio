@@ -13,16 +13,7 @@
   letter-spacing: -0.03em;
 }
 
-.meta {
-  display: flex;
-  align-items: baseline;
-  gap: 14px;
-  font-size: 13px;
+.note {
+  font-size: 14px;
   color: var(--ink-3);
-}
-
-.result {
-  font-family: var(--font-mono);
-  font-stretch: var(--mono-stretch);
-  color: var(--pass);
 }

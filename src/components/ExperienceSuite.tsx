@@ -1,4 +1,4 @@
-import { Check } from "@phosphor-icons/react/dist/ssr";
+import { ArrowUpRight } from "@phosphor-icons/react/dist/ssr";
 import SuiteHeader from "./SuiteHeader";
 import StatusMark from "./StatusMark";
 import TraceWaterfall from "./TraceWaterfall";
@@ -12,8 +12,7 @@ export default function ExperienceSuite() {
         <SuiteHeader
           id="experience"
           title="Experience"
-          file="experience.spec.ts"
-          result={`${ROLES.length} passed`}
+          note={`${ROLES.length} internships, one in progress`}
         />
 
         <ol className={styles.roles}>
@@ -21,7 +20,7 @@ export default function ExperienceSuite() {
             <li key={role.id} id={role.id} className={styles.role}>
               <div className={styles.side}>
                 <div className={styles.company}>
-                  <StatusMark />
+                  <StatusMark status={role.status} />
                   <h3 className={styles.companyName}>{role.company}</h3>
                 </div>
                 <dl className={styles.facts}>
@@ -33,10 +32,12 @@ export default function ExperienceSuite() {
                     <dt>When</dt>
                     <dd className="tabular">{role.dates}</dd>
                   </div>
-                  <div>
-                    <dt>Where</dt>
-                    <dd>{role.location}</dd>
-                  </div>
+                  {role.location && (
+                    <div>
+                      <dt>Where</dt>
+                      <dd>{role.location}</dd>
+                    </div>
+                  )}
                   <div>
                     <dt>Field</dt>
                     <dd>{role.industry}</dd>
@@ -54,12 +55,21 @@ export default function ExperienceSuite() {
                 <p className={styles.description}>{role.description}</p>
                 <ul className={styles.steps}>
                   {role.steps.map((step) => (
-                    <li key={step}>
-                      <Check size={14} weight="bold" className={styles.stepMark} aria-hidden="true" />
-                      <span>{step}</span>
-                    </li>
+                    <li key={step}>{step}</li>
                   ))}
                 </ul>
+                {role.links && (
+                  <ul className={styles.links} aria-label={`Public work at ${role.company}`}>
+                    {role.links.map((link) => (
+                      <li key={link.href}>
+                        <a href={link.href} target="_blank" rel="noopener noreferrer">
+                          {link.label}
+                          <ArrowUpRight size={12} weight="bold" aria-hidden="true" />
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                )}
                 {role.id === "basepair" && <TraceWaterfall />}
               </div>
             </li>

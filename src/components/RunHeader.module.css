@@ -63,7 +63,7 @@
 .name {
   font-size: clamp(2.75rem, 1.6rem + 4.6vw, 5.25rem);
   line-height: 0.98;
-  letter-spacing: -0.045em;
+  letter-spacing: -0.04em;
   font-weight: 650;
 }
 
@@ -83,6 +83,15 @@
   font-size: 17px;
   line-height: 1.6;
   color: var(--ink-2);
+}
+
+.sub a {
+  color: var(--ink);
+  text-decoration-color: var(--rule-strong);
+}
+
+.sub a:hover {
+  text-decoration-color: currentColor;
 }
 
 .ctas {

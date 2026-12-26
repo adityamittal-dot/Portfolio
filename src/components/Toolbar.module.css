@@ -141,7 +141,7 @@
 
 /* Phones: the tabs drop to their own row and scroll sideways, like the
    status filters in a report viewed on a narrow screen. */
-@media (max-width: 860px) {
+@media (max-width: 980px) {
   .inner {
     grid-template-columns: 1fr auto;
     grid-template-rows: var(--toolbar-h) 44px;
@@ -182,5 +182,15 @@
 @media (hover: none) {
   .console {
     display: none;
+  }
+}
+
+@media (max-width: 360px) {
+  .inner {
+    column-gap: 8px;
+  }
+
+  .actions {
+    gap: 2px;
   }
 }

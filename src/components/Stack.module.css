@@ -1,0 +1,63 @@
+.section {
+  padding-block: clamp(56px, 7vw, 96px) 0;
+}
+
+.layers {
+  columns: 2;
+  column-gap: clamp(32px, 6vw, 88px);
+  padding-top: 8px;
+}
+
+.layer {
+  break-inside: avoid;
+  padding-top: 28px;
+}
+
+.layerName {
+  font-size: 17px;
+  letter-spacing: -0.015em;
+}
+
+.rows {
+  margin: 10px 0 0;
+  border-top: 1px solid var(--rule);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 11fr) minmax(0, 14fr);
+  gap: 16px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--rule);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.row dd {
+  margin: 0;
+  color: var(--ink-3);
+}
+
+.row a {
+  color: var(--ink-2);
+  text-decoration: none;
+}
+
+.row a:hover {
+  color: var(--ink);
+  text-decoration: underline;
+}
+
+.also {
+  margin-top: 10px;
+  max-width: 56ch;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--ink-2);
+}
+
+@media (max-width: 860px) {
+  .layers {
+    columns: 1;
+  }
+}

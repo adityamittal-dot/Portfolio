@@ -1,10 +1,11 @@
-import { Check, Minus } from "@phosphor-icons/react/dist/ssr";
+import { Check, DotsThree, X } from "@phosphor-icons/react/dist/ssr";
 import type { Status } from "@/lib/content";
 import styles from "./StatusMark.module.css";
 
-const LABEL: Record<Status, string> = { passed: "Passed", skipped: "Skipped" };
+const LABEL: Record<Status, string> = { passed: "Passed", running: "In progress", failed: "Failed" };
+const ICON = { passed: Check, running: DotsThree, failed: X };
 
-/** The report's one signal: a filled pass mark, or an amber skip mark. */
+/** Used only where the state varies: a mark on every row would say nothing. */
 export default function StatusMark({
   status = "passed",
   size = "md",
@@ -14,7 +15,7 @@ export default function StatusMark({
   size?: "md" | "lg";
   className?: string;
 }) {
-  const Icon = status === "passed" ? Check : Minus;
+  const Icon = ICON[status];
   return (
     <span
       className={`${styles.mark} ${styles[status]} ${styles[size]} ${className}`}

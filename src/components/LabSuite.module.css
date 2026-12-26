@@ -2,23 +2,16 @@
   padding-block: clamp(56px, 7vw, 96px) 0;
 }
 
-.intro {
-  margin-top: 20px;
-  font-size: 17px;
-  color: var(--ink-2);
-}
-
 .rows {
   list-style: none;
-  margin: 24px 0 0;
+  margin: 0;
   padding: 0;
-  border-top: 1px solid var(--rule);
 }
 
-/* Dense report rows: mark, cover, what it is, where it lives. */
+/* Dense rows: cover, what it is, where it lives. */
 .row {
   display: grid;
-  grid-template-columns: 20px 136px minmax(0, 1fr) auto;
+  grid-template-columns: 136px minmax(0, 1fr) auto;
   align-items: center;
   gap: clamp(14px, 2.5vw, 28px);
   padding: 16px 0;
@@ -27,13 +20,9 @@
   text-decoration: none;
 }
 
-.rowLink:hover .name {
+.row:hover .name {
   text-decoration: underline;
   text-underline-offset: 0.22em;
-}
-
-.skipCount {
-  color: var(--skip);
 }
 
 .thumb {
@@ -50,15 +39,25 @@
   object-fit: cover;
 }
 
+.thumbText {
+  display: grid;
+  place-items: center;
+  background: var(--surface);
+  color: var(--ink-2);
+  font-size: 13px;
+}
+
 .text {
   display: grid;
   gap: 2px;
   min-width: 0;
+  max-width: 78ch;
 }
 
 .name {
-  font-size: 15px;
-  font-weight: 500;
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
   color: var(--ink);
 }
 
@@ -81,43 +80,24 @@
   transition: transform 200ms var(--ease-out);
 }
 
-.rowLink:hover .open svg {
+.row:hover .open svg {
   transform: translate(2px, -2px);
-}
-
-.skip {
-  font-size: 12px;
-  color: var(--skip);
-  white-space: nowrap;
 }
 
 @media (max-width: 720px) {
   .row {
-    grid-template-columns: 20px minmax(0, 1fr);
-    grid-template-areas:
-      "mark thumb"
-      ". text"
-      ". link";
-    row-gap: 10px;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 12px 16px;
     align-items: start;
-  }
-
-  .row > :first-child {
-    grid-area: mark;
-    margin-top: 2px;
+    padding: 20px 0;
   }
 
   .thumb {
-    grid-area: thumb;
-    max-width: 280px;
+    width: 136px;
   }
 
   .text {
-    grid-area: text;
-  }
-
-  .open,
-  .skip {
-    grid-area: link;
+    grid-row: 2;
+    grid-column: 1 / -1;
   }
 }

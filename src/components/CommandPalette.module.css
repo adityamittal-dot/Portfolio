@@ -97,8 +97,8 @@
   color: var(--pass);
 }
 
-.skip {
-  color: var(--skip);
+.fail {
+  color: var(--fail);
 }
 
 .summaryLine {

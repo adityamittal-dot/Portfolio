@@ -4,7 +4,8 @@ import RunHeader from "@/components/RunHeader";
 import WorkSuite from "@/components/WorkSuite";
 import ExperienceSuite from "@/components/ExperienceSuite";
 import LabSuite from "@/components/LabSuite";
-import Environment from "@/components/Environment";
+import FailedIdeas from "@/components/FailedIdeas";
+import Stack from "@/components/Stack";
 import About from "@/components/About";
 import Contact from "@/components/Contact";
 import styles from "./page.module.css";
@@ -18,10 +19,11 @@ export default function Home() {
       <Toolbar />
       <main id="main-content">
         <RunHeader />
-        <WorkSuite />
-        <Environment />
-        <LabSuite />
         <ExperienceSuite />
+        <WorkSuite />
+        <LabSuite />
+        <FailedIdeas />
+        <Stack />
         <About />
         <Contact />
       </main>

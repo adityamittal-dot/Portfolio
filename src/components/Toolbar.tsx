@@ -8,10 +8,11 @@ import { OPEN_CONSOLE_EVENT } from "./CommandPalette";
 import styles from "./Toolbar.module.css";
 
 const TABS = [
-  { id: "work", label: "Work" },
-  { id: "stack", label: "Stack" },
-  { id: "lab", label: "Lab" },
   { id: "experience", label: "Experience" },
+  { id: "work", label: "Work" },
+  { id: "lab", label: "Lab" },
+  { id: "failed", label: "Failed ideas" },
+  { id: "stack", label: "Stack" },
   { id: "about", label: "About" },
   { id: "contact", label: "Contact" },
 ];

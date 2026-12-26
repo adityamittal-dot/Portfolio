@@ -62,13 +62,14 @@
   color: var(--ink);
 }
 
-.stat {
-  color: var(--pass) !important;
+.facts .stat {
+  color: var(--pass);
   font-weight: 500;
 }
 
 .main {
   display: grid;
+  align-content: start;
   gap: 24px;
   min-width: 0;
 }
@@ -90,17 +91,44 @@
 }
 
 .steps li {
-  display: grid;
-  grid-template-columns: 14px minmax(0, 1fr);
-  gap: 12px;
-  font-size: 15px;
-  line-height: 1.6;
+  position: relative;
+  padding-left: 18px;
+  font-size: 16px;
+  line-height: 1.55;
   color: var(--ink-2);
 }
 
-.stepMark {
-  margin-top: 5px;
-  color: var(--pass);
+.steps li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.72em;
+  width: 7px;
+  height: 1.5px;
+  background: var(--ink-3);
+}
+
+.links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 22px;
+}
+
+.links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 32px;
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration-color: var(--rule-strong);
+}
+
+.links a:hover {
+  text-decoration-color: currentColor;
 }
 
 @media (max-width: 860px) {
@@ -110,11 +138,5 @@
 
   .side {
     position: static;
-  }
-}
-
-@media (max-width: 860px) {
-  .side {
-    top: auto;
   }
 }

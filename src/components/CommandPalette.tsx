@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import styles from "./CommandPalette.module.css";
 import { EMAIL, GITHUB_API_URL, GITHUB_URL, LINKEDIN_URL, PHONE_DISPLAY } from "@/lib/profile";
-import { runResults } from "@/lib/content";
+import { FAILED_IDEAS, LAB, PROJECTS, ROLES, runResults, type Status } from "@/lib/content";
 
 /** Dispatched on window by any on-page control that should open the console. */
 export const OPEN_CONSOLE_EVENT = "open-console";
@@ -19,13 +19,17 @@ const CAT_ART = ["    /\\_/\\", "   ( o.o )", "    > ^ <", "   /|   |\\", "  (_|
 let hasLoggedCat = false;
 
 const SECTIONS: Section[] = [
-  { id: "work", blurb: "Work: MedVault, Canopy, NexDev, Pacemark, and this site." },
-  { id: "stack", blurb: "Stack: what the work runs on, and where it's proven." },
-  { id: "lab", blurb: "Lab: small tools and experiments." },
-  { id: "experience", blurb: "Experience: Basepair and Spelll Production." },
+  { id: "experience", blurb: `Experience: ${ROLES.map((r) => r.company).join(", ")}.` },
+  { id: "work", blurb: `Work: ${PROJECTS.map((p) => p.title).join(", ")}.` },
+  { id: "lab", blurb: `Lab: ${LAB.map((l) => l.name).join(", ")}.` },
+  { id: "failed", blurb: `Failed ideas: ${FAILED_IDEAS.map((f) => f.name).join(", ")}.` },
+  { id: "stack", blurb: "Stack: each skill, and where I used it." },
   { id: "about", blurb: "About." },
   { id: "contact", blurb: `Contact: ${EMAIL}` },
 ];
+
+const GLYPH: Record<Status, string> = { passed: "✓", running: "…", failed: "✗" };
+const GLYPH_CLASS: Record<Status, string> = { passed: styles.pass, running: "", failed: styles.fail };
 
 function renderRun(): ReactNode {
   const run = runResults();
@@ -33,22 +37,19 @@ function renderRun(): ReactNode {
     <>
       {run.suites.map((suite) => (
         <div key={suite.name}>
-          <div className={styles.dirName}>{suite.name}.ts</div>
+          <div className={styles.dirName}>{suite.name}/</div>
           {suite.cases.map((c) => (
             <div key={c.name}>
               {"  "}
-              <span className={c.status === "passed" ? styles.pass : styles.skip}>
-                {c.status === "passed" ? "✓" : "-"}
-              </span>{" "}
-              {c.name}
-              {c.status === "skipped" ? " (skipped)" : ""}
+              <span className={GLYPH_CLASS[c.status]}>{GLYPH[c.status]}</span> {c.name}
+              {c.status === "running" ? " (in progress)" : ""}
             </div>
           ))}
         </div>
       ))}
       <div className={styles.summaryLine}>
-        <span className={styles.pass}>{run.passed} passed</span>, <span className={styles.skip}>{run.skipped} skipped</span>
-        {` (${run.total} tests, ${run.suites.length} suites)`}
+        <span className={styles.pass}>{run.passed} passed</span>, <span className={styles.fail}>{run.failed} failed</span>
+        {`, ${run.running} in progress. The failures are documented: type 'failed'.`}
       </div>
     </>
   );
@@ -150,18 +151,18 @@ const COMMANDS: Command[] = [
     hint: "who's behind this site",
     run: () => ({
       output:
-        "Aditya Mittal, full-stack engineer who makes AI features hold up.\nB.Tech CSE at Jaypee University, Noida, India. Open to internships.",
+        "Aditya Mittal, full-stack engineer who makes AI features hold up.\nB.Tech CSE at Jaypee University, Noida, India.\nTrainee software engineer at SpringEdge. Open to internships.",
     }),
   },
   {
     name: "skills",
     hint: "list core skills",
-    run: () => ({ output: "Python · TypeScript · React · Next.js · Django · AWS · Playwright" }),
+    run: () => ({ output: "Python · TypeScript · React · Django · FastAPI · PostgreSQL · PHP · Playwright" }),
   },
   {
     name: "test",
     aliases: ["npm test", "run"],
-    hint: "run the portfolio's test suites",
+    hint: "what worked, what didn't, what's in progress",
     run: () => ({ output: renderRun() }),
   },
   {

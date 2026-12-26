@@ -142,7 +142,7 @@ export default function Contact() {
       <footer className={styles.footer}>
         <div className={`container ${styles.footerInner}`}>
           <p>
-            Built by hand with Next.js and exported as static files.{" "}
+            Built with Next.js and served as static files.{" "}
             <a href="https://github.com/adityamittal-dot/Portfolio" target="_blank" rel="noopener noreferrer">
               Read the source
             </a>

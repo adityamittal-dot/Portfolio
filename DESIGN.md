@@ -12,8 +12,8 @@ colors:
   pass-green: "#157a3a"
   pass-wash: "#dcefe1"
   pass-rule: "#9fd1ae"
-  skip-amber: "#9a4d0b"
-  skip-wash: "#f5e7d4"
+  fail-red: "#a8321f"
+  fail-wash: "#f6dfd9"
   graphite-paper: "#111315"
   graphite-sheet: "#171a1c"
   graphite-ink: "#e8eae5"
@@ -24,15 +24,15 @@ colors:
   graphite-pass-green: "#52c77a"
   graphite-pass-wash: "#13301f"
   graphite-pass-rule: "#24583a"
-  graphite-skip-amber: "#e3a458"
-  graphite-skip-wash: "#3a2a16"
+  graphite-fail-red: "#f0907d"
+  graphite-fail-wash: "#3b1d17"
 typography:
   display:
     fontFamily: "Archivo, ui-sans-serif, system-ui, sans-serif"
     fontSize: "clamp(2.75rem, 1.6rem + 4.6vw, 5.25rem)"
     fontWeight: 650
     lineHeight: 0.98
-    letterSpacing: "-0.045em"
+    letterSpacing: "-0.04em"
   headline:
     fontFamily: "Archivo, ui-sans-serif, system-ui, sans-serif"
     fontSize: "clamp(1.375rem, 1.05rem + 1.3vw, 2rem)"
@@ -133,9 +133,9 @@ components:
     backgroundColor: "{colors.pass-wash}"
     textColor: "{colors.pass-green}"
     size: "20px"
-  status-mark-skipped:
-    backgroundColor: "{colors.skip-wash}"
-    textColor: "{colors.skip-amber}"
+  status-mark-failed:
+    backgroundColor: "{colors.fail-wash}"
+    textColor: "{colors.fail-red}"
     size: "20px"
   proof-link:
     backgroundColor: "{colors.pass-wash}"
@@ -171,7 +171,7 @@ components:
 
 **Creative North Star: "The Passing Run"**
 
-The page is a test report that has just finished green. Ink sits on report paper, rows sit on hairline rules, and every claim is written as an assertion with its receipt beside it: a number, a named fix or a link. The system borrows its grammar from real test tooling (status marks, suites, pass counts, @tag chips, a trace waterfall, a coverage matrix) and uses it straight, without costume. It exists to refuse the dark "hero, avatar, glow, project cards" developer portfolio.
+The page is a test report that has just finished green. Ink sits on report paper, rows sit on hairline rules, and every claim is written as an assertion with its receipt beside it: a number, a named fix or a link. The system borrows its grammar from real test tooling (status marks, @tag chips, a trace waterfall) and uses it straight, without costume. It exists to refuse the dark "hero, avatar, glow, project cards" developer portfolio.
 
 Density is that of a report meant to be read closely and also skimmed: large type for the name, the thesis and three oversized numerals, then compact ruled rows beneath them that reward the deep read. Light mode is the base, a report open on a desk in daylight. Dark mode is the same report in a dark room (graphite paper, pale ink), not a second brand. There is one authored motion moment: on load the run plays once on a single clock, and the page is fully correct without it.
 
@@ -179,7 +179,7 @@ This language was derived from the direction contract and PRODUCT.md, not from a
 
 **Key Characteristics:**
 - Cool off-white report paper (graphite in dark) with near-black ink; no gradients, glows or photographic hero.
-- Pass-green is the only saturated colour and is spent only on proof. Amber appears only for a genuinely skipped case.
+- Pass-green is the only saturated colour and is spent only on proof. Red appears only on failed ideas.
 - Archivo carries all prose, headings and labels. Martian Mono carries identifiers and data only: narrow (75% width) for identifiers, widest and heaviest (112.5% width, 700) for livery numerals.
 - Hairline-ruled rows are the default container. Cards are reserved for three objects: screenshot attachments, the trace figure and the command console.
 - One clock drives one load-run moment; everything renders in its passed state with no JS or with reduced motion.
@@ -189,11 +189,11 @@ This language was derived from the direction contract and PRODUCT.md, not from a
 A near-achromatic report palette with one saturated signal that means "proven".
 
 ### Primary
-- **Pass Green** (pass-green; graphite-pass-green in dark): pass marks, receipts, pass counts, coverage marks, the availability flag, the console prompt, the focus ring and the hover state of an assertion's numeral. It is never used for decoration, headings or brand accents.
+- **Pass Green** (pass-green; graphite-pass-green in dark): pass marks, receipts, pass counts, the availability flag, the console prompt, the focus ring and the hover state of an assertion's numeral. It is never used for decoration, headings or brand accents.
 - **Pass Wash** and **Pass Rule** (pass-wash, pass-rule): the tinted fill and 1px inset ring that sit behind pass-green in status marks, the "open to internships" pill, proof links and the copied state of the copy button. Pass wash is also the text selection colour.
 
 ### Secondary
-- **Skip Amber** (skip-amber, with skip-wash): only for cases whose real status is skipped (a skipped status mark, a skipped count, a lab row without a public link). It is not a warning or highlight colour.
+- **Fail Red** (fail-red, with fail-wash): only for the marks in Failed ideas and the failed count in the console. It is not a warning or highlight colour.
 
 ### Neutral
 - **Report Paper** (report-paper / graphite-paper): the page ground and the browser theme colour.
@@ -207,7 +207,9 @@ A near-achromatic report palette with one saturated signal that means "proven".
 ### Named Rules
 **The Colour Is Proof Rule.** Pass-green appears only where something has been verified. If an element isn't a mark, a receipt, a count or a focus ring, it's ink.
 
-**The Honest Skip Rule.** Amber is used only for a case that is actually skipped. Never use it to add warmth or variety.
+**The Honest Fail Rule.** Red is used only for an idea that actually failed. Never use it to add warmth or variety.
+
+**The Marks Vary Rule.** A status mark appears only where the status differs from row to row (headline results, roles, failed ideas). A tick on every bullet says nothing, so lists use a short ink dash.
 
 **The Same Report Rule.** Dark mode swaps values, not roles. Every token has a graphite twin with the same job.
 
@@ -235,11 +237,11 @@ A near-achromatic report palette with one saturated signal that means "proven".
 
 ## Layout
 
-A single centred column with a 1200px measure and a fluid gutter (16px on phones, 40px at most). The sticky toolbar is 60px. Below 860px the anchor tabs move to a second 44px row that scrolls sideways, and the scroll offset grows to match.
+A single centred column with a 1200px measure and a fluid gutter (16px on phones, 40px at most). The sticky toolbar is 60px. Below 980px the anchor tabs move to a second 44px row that scrolls sideways, and the scroll offset grows to match.
 
-Sections follow report order: run header, then the suites (Work, Environment, Lab, Experience), then About and Contact. Each suite opens with a header row: title on the left, mono pass result and meta on the right, with a strong hairline beneath. Section spacing is fluid (56–96px) and rows inside a suite breathe at 32–48px.
+Sections follow report order: run header, then the suites (Experience, Work, Lab, Failed ideas, Stack), then About and Contact. Each suite opens with a header row: title on the left, a short plain note on the right, with a strong hairline beneath. Section spacing is fluid (56–96px) and rows inside a suite breathe at 32–48px.
 
-Grids are asymmetric: the run header is 7fr / 5fr (copy / mascot); Work cases are text plus a 520px attachment; Experience is a 300px sticky fact column beside the wide work column; Lab rows are a dense four-column line (mark, cover, text, link). Every multi-column layout collapses to one column by 960px or earlier, and the indented step trees drop their 42px indent below 560px.
+Grids are asymmetric: the run header is 7fr / 5fr (copy / mascot); Work cases are text plus a 520px attachment; Experience is a 300px sticky fact column beside the wide work column; Lab rows are a dense three-column line (cover, text, link); Failed ideas put the name beside the bet, with outcome and lesson side by side below it. Every multi-column layout collapses to one column by 960px or earlier.
 
 ## Elevation & Depth
 
@@ -255,7 +257,7 @@ Mostly flat, with depth from tone and hairlines. The ground is paper; a card is 
 
 ## Shapes
 
-Gently rounded and consistent. Controls are 8px, tags and tabs 6px, attachments 10px, and the large panels (trace figure, console) 12px. Keycaps are 4px with a 2px bottom border so they read as physical keys. Status marks and the availability dot are full circles, and coverage marks are full circles with a 3px pass-wash halo. Borders are drawn as 1px inset box-shadows on cards and as real 1px borders on rows. There are no clipped corners, notches or decorative shapes.
+Gently rounded and consistent. Controls are 8px, tags and tabs 6px, attachments 10px, and the large panels (trace figure, console) 12px. Keycaps are 4px with a 2px bottom border so they read as physical keys. Status marks and the availability dot are full circles. Borders are drawn as 1px inset box-shadows on cards and as real 1px borders on rows. There are no clipped corners, notches or decorative shapes.
 
 ## Components
 
@@ -275,8 +277,9 @@ Two weights in one family, confident and plain.
 ### Cards / Containers
 - **Report row (default):** no fill, and a 1px hairline under each row. A suite's first row sits under a strong hairline.
 - **Mascot:** the page's one character, a blobatar generated from the GitHub handle `adityamittal-dot` with hue locked to 150 so it wears pass-green. Eyes track the pointer through blobatar's gaze layer (travel 3.5, settle 80ms); the body leans toward it on a time-based spring (stiffness 210, damping 26, max 22px shift and 7deg tilt) over a contact shadow that slides with the lean. Layout is cached and read only on scroll or resize. Everything stands down under reduced motion and on touch-only devices, where blobatar's idle breathing and blinking carry it alone.
-- **Coverage matrix (Stack):** skills down the side, the work across the top, a pass-green mark wherever that work uses the skill, a faint dot where it does not, and a count with a small meter. Hovering a row or a column tints its crosshair. Under 640px the grid becomes a list: each skill beside pass-washed chips naming the work it appears in. Skills with no public project go to an "Also in the toolbox" tag list rather than getting an invented mark.
-- **Attachment:** sheet, 10px radius, a 36px bar with the file name and a pass-green "live" marker, and a 16:10 screenshot that scales to 1.02 on case hover.
+- **Stack:** grouped rows, each skill beside links to the work that uses it, in two columns that become one. Skills with nothing public to show go in one "Also used" sentence.
+- **Breaker figure:** a small table with an inline share bar per row; neutral for the primary provider, pass-green for the backup, with both counts printed.
+- **Screenshot:** 10px radius, hairline ring and soft shadow, 16:10, scaling to 1.02 on hover. No title bar.
 - **Trace figure:** sheet, 12px radius, hairline inset ring and no cast shadow.
 
 ### Navigation
@@ -285,7 +288,7 @@ Two weights in one family, confident and plain.
 - **Mobile:** tabs move to their own sideways-scrolling row with edge fades, and the console trigger is hidden on touch devices.
 
 ### Status Mark (signature)
-A 20px (or 28px) circle with a bold Phosphor check for passed or a minus for skipped, in the wash colour with a 1px inset ring. It prefixes every assertion, case and lab row and is labelled for assistive tech.
+A 20px (or 28px) circle: a check for passed, three dots in ink for in progress, a cross for failed. Labelled for assistive tech.
 
 ### Headline Assertion Row (signature)
 A three-column ruled row: status mark, livery numeral, then the claim with its source and an evidence link. On hover the numeral turns pass-green and the evidence link nudges down 2px. On narrow screens the numeral stacks above the claim.
@@ -303,14 +306,14 @@ One clock: a 160ms tick with a 300ms start. On load the three headline assertion
 
 ### Do:
 - **Do** attach a receipt (number, named fix or link) to every claim, and give every oversized numeral its source.
-- **Do** keep pass-green for proof only: marks, counts, receipts, coverage marks, the focus ring.
+- **Do** keep pass-green for proof only: marks, counts, receipts, the focus ring.
 - **Do** use hairline-ruled rows as the container; reach for a card only for an attachment, the trace figure or the console.
 - **Do** set identifiers, file names, @tags, keycaps and counts in Martian Mono at 75% width, and headline figures in Martian Mono at 112.5% width, weight 700, tabular.
 - **Do** check every text token for WCAG AA against both paper and sheet in both themes.
 - **Do** make every animation render its final state without JS and under reduced motion, and drive the load moment from one clock.
 
 ### Don't:
-- **Don't** add a second saturated colour, gradient, glow or neon accent. Amber is for skipped cases only.
+- **Don't** add a second saturated colour, gradient, glow or neon accent. Red is for failed ideas only.
 - **Don't** set headings, labels or prose in mono, and don't use uppercase tracked labels.
 - **Don't** put kickers or eyebrows above headings; a suite header's meta sits on the right of its rule.
 - **Don't** wrap content in card stacks; nested cards and bordered tiles for every item break the report.

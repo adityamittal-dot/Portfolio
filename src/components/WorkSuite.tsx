@@ -1,7 +1,7 @@
 import Image from "next/image";
-import { ArrowUpRight, Check } from "@phosphor-icons/react/dist/ssr";
+import { ArrowUpRight } from "@phosphor-icons/react/dist/ssr";
 import SuiteHeader from "./SuiteHeader";
-import StatusMark from "./StatusMark";
+import BreakerFigure from "./BreakerFigure";
 import { PROJECTS } from "@/lib/content";
 import styles from "./WorkSuite.module.css";
 
@@ -12,34 +12,27 @@ export default function WorkSuite() {
         <SuiteHeader
           id="work"
           title="Work"
-          file="work.spec.ts"
-          result={`${PROJECTS.length} passed`}
+          note={`${PROJECTS.length} projects, ${PROJECTS.filter((p) => p.live).length} live`}
         />
 
         <ol className={styles.cases}>
-          {PROJECTS.map((project, index) => (
+          {PROJECTS.map((project) => (
             <li key={project.id} id={project.id} className={styles.case}>
               <div className={styles.body}>
-                <div className={styles.titleRow}>
-                  <StatusMark size="lg" />
-                  <h3 className={styles.title}>
-                    <a href={project.href} target="_blank" rel="noopener noreferrer">
-                      {project.title}
-                    </a>
-                  </h3>
-                </div>
+                <h3 className={styles.title}>
+                  <a href={project.href} target="_blank" rel="noopener noreferrer">
+                    {project.title}
+                  </a>
+                </h3>
                 <p className={styles.meta}>
                   <span>{project.area}</span>
-                  <span className="mono tabular">{project.dates}</span>
+                  <span className="tabular">{project.dates}</span>
                 </p>
                 <p className={styles.summary}>{project.summary}</p>
 
                 <ul className={styles.steps} aria-label={`What ${project.title} does`}>
                   {project.steps.map((step) => (
-                    <li key={step}>
-                      <Check size={14} weight="bold" className={styles.stepMark} aria-hidden="true" />
-                      <span>{step}</span>
-                    </li>
+                    <li key={step}>{step}</li>
                   ))}
                 </ul>
 
@@ -63,34 +56,25 @@ export default function WorkSuite() {
                 </div>
               </div>
 
-              <figure className={styles.attachment}>
-                <figcaption className={styles.attachmentBar}>
-                  <span className="mono">attachment: {project.image.split("/").pop()}</span>
-                  {project.live && (
-                    <span className={styles.live}>
-                      <span className={styles.liveDot} aria-hidden="true" />
-                      live
-                    </span>
-                  )}
-                </figcaption>
+              {project.image ? (
                 <a
                   href={project.href}
                   target="_blank"
                   rel="noopener noreferrer"
                   className={`${styles.shot} ${project.imageFit === "contain" ? styles.shotContain : ""}`}
                   tabIndex={-1}
-                  aria-hidden="true"
                 >
                   <Image
                     src={project.image}
-                    alt={project.imageAlt}
+                    alt={project.imageAlt ?? ""}
                     fill
                     sizes="(max-width: 860px) 100vw, 520px"
-                    className={`${styles.image} ${project.imageFit === "contain" ? styles.imageContain : ""}`}
-                    priority={index === 0}
+                    className={styles.image}
                   />
                 </a>
-              </figure>
+              ) : (
+                <BreakerFigure />
+              )}
             </li>
           ))}
         </ol>

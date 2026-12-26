@@ -7,7 +7,6 @@ import { HEADLINE_ASSERTIONS } from "@/lib/content";
 import styles from "./RunHeader.module.css";
 
 export default function RunHeader() {
-
   return (
     <section
       id="top"
@@ -21,8 +20,9 @@ export default function RunHeader() {
           </h1>
           <p className={styles.thesis}>Full-stack engineer who makes AI features hold up.</p>
           <p className={styles.sub}>
-            React and Django, models inside real products, and the parts that break under load: race
-            conditions, batched queries, test coverage.
+            I&apos;m a trainee software engineer at{" "}
+            <a href="#springedge">SpringEdge</a>, building SMS and WhatsApp integrations. Before that I wrote
+            tests and fixed backend bugs at <a href="#basepair">Basepair</a>.
           </p>
           <p className={styles.status}>
             <span className={styles.open}>

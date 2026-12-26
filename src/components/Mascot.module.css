@@ -82,3 +82,21 @@
     width: min(70%, 280px);
   }
 }
+
+/* On phones it stands beside its caption, so the results below the fold
+   start a screen earlier. */
+@media (max-width: 640px) {
+  .figure {
+    flex-direction: row;
+    gap: 16px;
+  }
+
+  .stage {
+    width: 104px;
+    flex: none;
+  }
+
+  .caption {
+    flex-direction: column;
+  }
+}

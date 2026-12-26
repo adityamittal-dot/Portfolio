@@ -2,23 +2,6 @@
   padding-top: clamp(72px, 10vw, 136px);
 }
 
-.result {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-}
-
-.resultText {
-  font-size: 15px;
-  font-weight: 500;
-  color: var(--pass);
-}
-
-.resultNext {
-  color: var(--ink-3);
-  font-weight: 400;
-}
-
 .title {
   max-width: 20ch;
   font-size: clamp(2rem, 1.3rem + 2.8vw, 3.5rem);

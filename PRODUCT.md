@@ -40,9 +40,11 @@ The personal portfolio of Aditya Mittal, a B.Tech CSE student at Jaypee Universi
 
 ## Evidence on Hand
 
-- Work: MedVault, Canopy and NexDev (live deploys), plus the portfolio itself, each with a screenshot in `public/work/`.
-- Lab: x-autopilot, lorevid, salvo-oss and dsa-sheet-cpp, with cover art in `public/lab/` (the x-autopilot and lorevid covers are authored SVG line art matching the originals).
+- Work: LLM Gateway (source only, shown with a figure from its own demo run), and LeadArrives, Canopy, MedVault, Pacemark and NexDev (live, with screenshots in `public/work/`).
+- Lab: Stack Animated, lorevid, the ListenBrainz patch (open pull request), flurr, salvo-oss and dsa-sheet-cpp.
+- Failed ideas: x-autopilot, Chabi, Ladderline, leadsmith, Late Night History TV and "Your Life as a…". Outcomes come from each repository; keep them factual, with no lead, pricing or customer details.
 - Experience:
+  - SpringEdge, Trainee Software Engineer (Intern), Oct 2026 to now. Only publicly released work is described. Never add internal tools, client names, message volumes, credits, partner talks or unreleased products.
   - Basepair, SDET Intern, Jun–Aug 2026: 89 PRs across 7 repos, Playwright E2E, 100+ BLOCKER/HIGH SonarQube findings resolved, an OAuth token-refresh race condition, and 96 sequential API calls reduced to 2.
   - Spelll Production, Frontend Intern, Jun–Jul 2024.
 - Contact: email, phone, GitHub, LinkedIn and location, all in `src/lib/profile.ts`.
