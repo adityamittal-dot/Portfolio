@@ -156,10 +156,10 @@ export default function Mascot() {
         <span className={styles.shadow} aria-hidden="true" />
       </div>
       <figcaption className={styles.caption}>
-        <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer" className="mono">
+        <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer">
           @{GITHUB_USERNAME}
         </a>
-        <span className={`mono ${styles.repos}`}>
+        <span className={styles.repos}>
           <GithubRepoCount suffix=" public repos" />
         </span>
       </figcaption>

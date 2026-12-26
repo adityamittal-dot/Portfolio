@@ -1,23 +1,42 @@
 import type { Metadata, Viewport } from "next";
-import { Archivo, Martian_Mono } from "next/font/google";
+import { Hanken_Grotesk, Martian_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import { GITHUB_URL, LINKEDIN_URL, SITE_URL } from "@/lib/profile";
 import "./globals.css";
 
-// Archivo: a sturdy grotesque with a width axis, closer to the type of a
-// printed test report than to the default developer-tool sans.
-const archivo = Archivo({
-  variable: "--font-archivo",
-  subsets: ["latin"],
-  axes: ["wdth"],
+// Newsreader speaks: names, headings, big numbers. It was drawn for reading
+// on screens, and its optical-size axis sharpens the strokes as it grows.
+// Self-hosted at weight 400 only, which is less than half the size of the
+// full variable file. Licence: src/fonts/Newsreader-OFL.txt.
+const newsreader = localFont({
+  src: "../fonts/newsreader-latin-opsz.woff2",
+  variable: "--font-newsreader",
+  weight: "400",
+  adjustFontFallback: "Times New Roman",
 });
 
-// Martian Mono carries every identifier (file names, tags, data) at a
-// narrow width, and the oversized numerals at its widest, heaviest cut:
-// figures that read like numbers stencilled on a machine.
+// The italic is kept for lines in the first person, below the first screen.
+const newsreaderItalic = localFont({
+  src: "../fonts/newsreader-italic-latin-opsz.woff2",
+  variable: "--font-newsreader-italic",
+  weight: "400",
+  style: "italic",
+  adjustFontFallback: "Times New Roman",
+  preload: false,
+});
+
+// Hanken Grotesk explains: everything meant to be read or clicked.
+const hanken = Hanken_Grotesk({
+  variable: "--font-hanken",
+  subsets: ["latin"],
+});
+
+// Martian Mono is only for things that are typed: the console and its keys.
 const martianMono = Martian_Mono({
   variable: "--font-martian",
   subsets: ["latin"],
   axes: ["wdth"],
+  preload: false,
 });
 
 const TITLE = "Aditya Mittal | Full-stack engineer";
@@ -80,7 +99,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${archivo.variable} ${martianMono.variable}`}
+      className={`${newsreader.variable} ${newsreaderItalic.variable} ${hanken.variable} ${martianMono.variable}`}
       suppressHydrationWarning
     >
       <head>

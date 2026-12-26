@@ -29,12 +29,21 @@
   --relief-sm: 3px 3px 8px rgb(150 154 142 / 0.4), -3px -3px 8px rgb(255 255 255 / 0.95);
   --relief-in: inset 2px 2px 5px rgb(150 154 142 / 0.45), inset -2px -2px 5px rgb(255 255 255 / 0.95);
 
-  --font-sans: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-newsreader), "Iowan Old Style", Georgia, serif;
+  --font-serif-italic: var(--font-newsreader-italic), "Iowan Old Style", Georgia, serif;
+  --font-sans: var(--font-hanken), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-martian), ui-monospace, "SFMono-Regular", monospace;
-  --font-numeral: var(--font-martian), ui-monospace, monospace;
-  /* Martian Mono is set narrow for identifiers so a file name sits at the
-     same visual weight as the prose around it. */
   --mono-stretch: 75%;
+
+  /* Seven sizes, one job each. Serif: display, section, title, lead names.
+     Sans: lead, body, small, meta. Weights: 400 to read, 500 to act on. */
+  --type-display: clamp(3.5rem, 1.9rem + 6.4vw, 6rem);
+  --type-section: clamp(2.375rem, 1.7rem + 2.4vw, 3.5rem);
+  --type-title: clamp(1.625rem, 1.35rem + 1vw, 2.125rem);
+  --type-lead: clamp(1.1875rem, 1.15rem + 0.15vw, 1.25rem);
+  --type-body: 1.0625rem;
+  --type-small: 0.9375rem;
+  --type-meta: 0.875rem;
 
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
@@ -113,8 +122,9 @@ body {
   background: var(--bg);
   color: var(--ink);
   font-family: var(--font-sans);
-  font-size: 16px;
+  font-size: var(--type-body);
   line-height: 1.6;
+  font-optical-sizing: auto;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
@@ -123,14 +133,33 @@ body {
 
 h1, h2, h3, h4 {
   margin: 0;
-  font-weight: 600;
-  line-height: 1.1;
-  letter-spacing: -0.02em;
+  font-weight: 500;
+  line-height: 1.12;
   text-wrap: balance;
+}
+
+h1, h2, h3,
+.serif {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  letter-spacing: -0.022em;
+  font-variant-numeric: lining-nums;
+}
+
+/* The first person: what I learned, how I got here. */
+.voice {
+  font-family: var(--font-serif-italic);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.01em;
 }
 
 p {
   margin: 0;
+}
+
+/* No line of one word at the end of a paragraph or a bullet. */
+p, li, dd {
   text-wrap: pretty;
 }
 
@@ -214,10 +243,9 @@ code {
   padding: 0 18px;
   border-radius: 8px;
   border: 1px solid transparent;
-  font-size: 15px;
+  font-size: var(--type-small);
   font-weight: 500;
   line-height: 1;
-  letter-spacing: -0.005em;
   white-space: nowrap;
   text-decoration: none;
   cursor: pointer;
@@ -253,20 +281,17 @@ code {
   border-color: var(--ink-3);
 }
 
-/* @tag chips, the form test reports use to label cases. */
+/* Technology names: words, so they are set in the reading face. */
 .tag {
   display: inline-flex;
   align-items: center;
-  height: 24px;
-  padding: 0 8px;
+  height: 28px;
+  padding: 0 10px;
   border-radius: 6px;
   border: 1px solid var(--rule);
   background: var(--surface);
   color: var(--ink-2);
-  font-family: var(--font-mono);
-  font-stretch: var(--mono-stretch);
-  font-size: 11.5px;
-  letter-spacing: -0.01em;
+  font-size: var(--type-meta);
   line-height: 1;
   white-space: nowrap;
 }

@@ -22,9 +22,9 @@
 
 .brand {
   justify-self: start;
-  font-weight: 650;
-  font-size: 16px;
+  font-family: var(--font-serif);
   letter-spacing: -0.02em;
+  font-size: 1.25rem;
   text-decoration: none;
   white-space: nowrap;
 }
@@ -59,7 +59,7 @@
   height: 38px;
   padding: 0 13px;
   border-radius: 12px;
-  font-size: 14.5px;
+  font-size: var(--type-meta);
   color: var(--ink-2);
   text-decoration: none;
   white-space: nowrap;
@@ -105,7 +105,7 @@
   border-radius: 5px;
   border: 1px solid var(--rule-strong);
   border-bottom-width: 2px;
-  font-size: 11px;
+  font-size: 0.75rem;
 }
 
 .resume {
@@ -113,7 +113,7 @@
   margin-left: 6px;
   padding: 0 14px;
   border-radius: 12px;
-  font-size: 14px;
+  font-size: var(--type-meta);
 }
 
 .menuButton,
@@ -158,7 +158,7 @@
     min-height: 46px;
     padding: 0 14px;
     border-radius: 12px;
-    font-size: 17px;
+    font-size: var(--type-body);
     color: var(--ink-2);
     text-decoration: none;
   }
@@ -169,7 +169,7 @@
   }
 
   .menuLink[aria-current] {
-    font-weight: 600;
+    font-weight: 500;
     box-shadow: var(--relief-in);
   }
 }

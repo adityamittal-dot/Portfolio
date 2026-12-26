@@ -59,7 +59,7 @@
   flex-wrap: wrap;
   justify-content: center;
   gap: 4px 14px;
-  font-size: 13px;
+  font-size: var(--type-meta);
   color: var(--ink-3);
 }
 

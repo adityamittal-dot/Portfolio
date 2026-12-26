@@ -14,8 +14,7 @@
 }
 
 .title {
-  font-size: clamp(1.75rem, 1.2rem + 1.8vw, 2.5rem);
-  letter-spacing: -0.03em;
+  font-size: var(--type-section);
 }
 
 .body {
@@ -23,15 +22,13 @@
 }
 
 .lead {
-  font-size: clamp(1.625rem, 1.2rem + 1.8vw, 2.5rem);
-  line-height: 1.2;
-  letter-spacing: -0.03em;
-  font-weight: 500;
+  font-size: var(--type-title);
+  line-height: 1.22;
 }
 
 .text {
   margin-top: 24px;
-  font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+  font-size: var(--type-lead);
   line-height: 1.6;
   color: var(--ink-2);
 }
@@ -45,13 +42,13 @@
 }
 
 .facts dt {
-  font-size: 13px;
+  font-size: var(--type-meta);
   color: var(--ink-3);
 }
 
 .facts dd {
   margin: 4px 0 0;
-  font-size: 15px;
+  font-size: var(--type-small);
 }
 
 @media (max-width: 760px) {

@@ -24,8 +24,7 @@
 }
 
 .title {
-  font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
-  letter-spacing: -0.03em;
+  font-size: var(--type-title);
 }
 
 .title a {
@@ -46,14 +45,14 @@
   flex-wrap: wrap;
   gap: 4px 16px;
   margin-top: 10px;
-  font-size: 13px;
+  font-size: var(--type-meta);
   color: var(--ink-3);
 }
 
 .summary {
   margin-top: 16px;
   max-width: 52ch;
-  font-size: 17px;
+  font-size: var(--type-body);
   line-height: 1.55;
   color: var(--ink);
 }
@@ -70,7 +69,7 @@
 .steps li {
   position: relative;
   padding-left: 18px;
-  font-size: 15px;
+  font-size: var(--type-small);
   line-height: 1.55;
   color: var(--ink-2);
 }
@@ -105,7 +104,7 @@
   align-items: center;
   gap: 6px;
   min-height: 36px;
-  font-size: 14px;
+  font-size: var(--type-meta);
   font-weight: 500;
   color: var(--ink);
   text-decoration: none;

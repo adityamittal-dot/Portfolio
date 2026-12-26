@@ -23,7 +23,7 @@ const SECTIONS: Section[] = [
   { id: "work", blurb: `Work: ${PROJECTS.map((p) => p.title).join(", ")}.` },
   { id: "lab", blurb: `Lab: ${LAB.map((l) => l.name).join(", ")}.` },
   { id: "failed", blurb: `Failed ideas: ${FAILED_IDEAS.map((f) => f.name).join(", ")}.` },
-  { id: "stack", blurb: "Stack: what the work runs on, and where it's proven." },
+  { id: "stack", blurb: "Stack: what the work runs on, and where it’s proven." },
   { id: "about", blurb: "About." },
   { id: "contact", blurb: `Contact: ${EMAIL}` },
 ];
@@ -148,7 +148,7 @@ const COMMANDS: Command[] = [
   },
   {
     name: "whoami",
-    hint: "who's behind this site",
+    hint: "who’s behind this site",
     run: () => ({
       output:
         "Aditya Mittal, full-stack engineer who makes AI features hold up.\nB.Tech CSE at Jaypee University, Noida, India.\nTrainee software engineer at SpringEdge. Open to internships.",
@@ -162,7 +162,7 @@ const COMMANDS: Command[] = [
   {
     name: "test",
     aliases: ["npm test", "run"],
-    hint: "what worked, what didn't, what's in progress",
+    hint: "what worked, what didn’t, what’s in progress",
     run: () => ({ output: renderRun() }),
   },
   {
@@ -195,7 +195,7 @@ const COMMANDS: Command[] = [
     name: "sudo",
     hint: "",
     run: () => ({
-      output: "Nice try. You're not in the sudoers file. This incident has been reported (to nobody).",
+      output: "Nice try. You’re not in the sudoers file. This incident has been reported (to nobody).",
     }),
   },
   {

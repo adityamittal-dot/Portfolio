@@ -43,7 +43,7 @@ export default function Environment() {
               {COVERAGE.map((group) => (
                 <tbody key={group.layer} className={styles.group}>
                   <tr className={styles.layerRow}>
-                    <th scope="rowgroup" colSpan={cols + 3} className="mono">
+                    <th scope="rowgroup" colSpan={cols + 3}>
                       {group.layer}
                     </th>
                   </tr>
@@ -75,7 +75,7 @@ export default function Environment() {
                         <span className={styles.meter} aria-hidden="true">
                           <span style={{ width: `${(row.in.length / cols) * 100}%` }} />
                         </span>
-                        <span className="mono tabular">{row.in.length}</span>
+                        <span className="tabular">{row.in.length}</span>
                       </td>
                     </tr>
                   ))}
@@ -94,7 +94,7 @@ export default function Environment() {
             <dl className={styles.toolGroups}>
               {TOOLBOX.map((group) => (
                 <div key={group.group} className={styles.toolGroup}>
-                  <dt className="mono">{group.group}</dt>
+                  <dt>{group.group}</dt>
                   <dd>
                     <ul className={styles.toolboxList}>
                       {group.tools.map((tool) => (

@@ -8,15 +8,15 @@ export default function About() {
           About
         </h2>
         <div className={styles.body}>
-          <p className={styles.lead}>
+          <p className={`voice ${styles.lead}`}>
             I started in frontend work and drifted toward the parts that break under load.
           </p>
           <p className={styles.text}>
             In my own projects that means keeping AI on a short lead: MedVault holds Gemini to a strict
-            JSON schema, and Canopy&apos;s chat can only talk about a repository&apos;s real call graph. At
+            JSON schema, and Canopy’s chat can only talk about a repository’s real call graph. At
             work it has meant chasing an OAuth race down to row-level locks, and making sure a customer
             never gets the same message twice. At college I ran coding contests and mentored juniors in
-            the TMP club, and helped with Omega LEO Club&apos;s community work.
+            the TMP club, and helped with Omega LEO Club’s community work.
           </p>
           <dl className={styles.facts}>
             <div>

@@ -112,7 +112,7 @@ export default function Contact() {
                 >
                   <Icon size={18} className={styles.channelIcon} aria-hidden="true" />
                   <span className={styles.channelLabel}>{label}</span>
-                  <span className={`mono ${styles.channelValue}`}>{value}</span>
+                  <span className={styles.channelValue}>{value}</span>
                   {external && <ArrowUpRight size={14} weight="bold" className={styles.channelArrow} aria-hidden="true" />}
                 </a>
               </li>
@@ -121,7 +121,7 @@ export default function Contact() {
               <div className={styles.channel}>
                 <MapPin size={18} className={styles.channelIcon} aria-hidden="true" />
                 <span className={styles.channelLabel}>Noida, India</span>
-                <span className={`mono tabular ${styles.channelValue}`}>{localTime ?? "IST, UTC+5:30"}</span>
+                <span className={`tabular ${styles.channelValue}`}>{localTime ?? "IST, UTC+5:30"}</span>
               </div>
             </li>
           </ul>

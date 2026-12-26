@@ -18,9 +18,9 @@ export default function RunHeader() {
           <h1 id="run-title" className={styles.name}>
             Aditya Mittal
           </h1>
-          <p className={styles.thesis}>Full-stack engineer who makes AI features hold up.</p>
+          <p className={`serif ${styles.thesis}`}>Full-stack engineer who makes AI features hold up.</p>
           <p className={styles.sub}>
-            I&apos;m a trainee software engineer at{" "}
+            I’m a trainee software engineer at{" "}
             <a href="#springedge">SpringEdge</a>, building SMS and WhatsApp integrations. Before that I wrote
             tests and fixed backend bugs at <a href="#basepair">Basepair</a>.
           </p>

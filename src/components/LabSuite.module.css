@@ -47,14 +47,15 @@ a.row:hover .name {
 }
 
 .name {
-  font-size: 17px;
-  font-weight: 600;
-  letter-spacing: -0.01em;
+  font-family: var(--font-serif);
+  font-size: var(--type-lead);
+  letter-spacing: -0.015em;
+  line-height: 1.25;
   color: var(--ink);
 }
 
 .description {
-  font-size: 15px;
+  font-size: var(--type-small);
   line-height: 1.5;
   color: var(--ink-2);
 }
@@ -63,7 +64,7 @@ a.row:hover .name {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-size: 14px;
+  font-size: var(--type-meta);
   font-weight: 500;
   white-space: nowrap;
 }

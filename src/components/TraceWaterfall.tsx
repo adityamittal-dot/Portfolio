@@ -75,7 +75,7 @@ export default function TraceWaterfall() {
       <div className={styles.panel}>
         <div className={styles.panelHead}>
           <span className={styles.label}>Before</span>
-          <span className={`mono ${styles.value}`}>
+          <span className={styles.value}>
             <span className={styles.big}>{BEFORE}</span> sequential API calls
           </span>
         </div>
@@ -104,7 +104,7 @@ export default function TraceWaterfall() {
       <div className={styles.panel}>
         <div className={styles.panelHead}>
           <span className={styles.label}>After</span>
-          <span className={`mono ${styles.value} ${styles.valuePass}`}>
+          <span className={`${styles.value} ${styles.valuePass}`}>
             <span className={styles.big}>{AFTER}</span> batched queries
           </span>
         </div>

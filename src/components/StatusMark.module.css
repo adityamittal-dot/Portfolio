@@ -8,13 +8,13 @@
 .md {
   width: 20px;
   height: 20px;
-  font-size: 12px;
+  font-size: var(--type-meta);
 }
 
 .lg {
   width: 28px;
   height: 28px;
-  font-size: 15px;
+  font-size: var(--type-small);
 }
 
 .passed {

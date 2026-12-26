@@ -4,9 +4,8 @@
 
 .title {
   max-width: 20ch;
-  font-size: clamp(2rem, 1.3rem + 2.8vw, 3.5rem);
+  font-size: var(--type-section);
   line-height: 1.05;
-  letter-spacing: -0.04em;
 }
 
 .emailRow {
@@ -20,13 +19,13 @@
 }
 
 .email {
-  font-size: clamp(1.375rem, 0.9rem + 2.2vw, 2.5rem);
-  font-weight: 500;
-  letter-spacing: -0.03em;
+  font-family: var(--font-serif);
+  letter-spacing: -0.02em;
+  font-size: var(--type-title);
   color: var(--ink);
   text-decoration: underline;
   text-decoration-color: var(--rule-strong);
-  text-decoration-thickness: 2px;
+  text-decoration-thickness: 1px;
   text-underline-offset: 0.18em;
   overflow-wrap: anywhere;
   transition: text-decoration-color 200ms ease;
@@ -45,7 +44,7 @@
   border-radius: 8px;
   border: 1px solid var(--rule-strong);
   background: transparent;
-  font-size: 14px;
+  font-size: var(--type-meta);
   font-weight: 500;
   cursor: pointer;
   transition: border-color 160ms ease, background-color 160ms ease, color 160ms ease,
@@ -140,12 +139,12 @@ a.channel:hover .channelArrow {
 }
 
 .channelLabel {
-  font-size: 15px;
+  font-size: var(--type-small);
   font-weight: 500;
 }
 
 .channelValue {
-  font-size: 14px;
+  font-size: var(--type-meta);
   color: var(--ink-2);
   overflow-wrap: anywhere;
 }
@@ -172,7 +171,7 @@ a.channel:hover .channelArrow {
   justify-content: space-between;
   gap: 8px 24px;
   padding-block: 24px 32px;
-  font-size: 13px;
+  font-size: var(--type-meta);
   color: var(--ink-3);
 }
 
@@ -195,7 +194,7 @@ a.channel:hover .channelArrow {
   border-bottom-width: 2px;
   font-family: var(--font-mono);
   font-stretch: var(--mono-stretch);
-  font-size: 11px;
+  font-size: 0.75rem;
 }
 
 @media (hover: none) {

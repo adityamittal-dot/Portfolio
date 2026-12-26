@@ -28,59 +28,48 @@ colors:
   graphite-fail-wash: "#3b1d17"
 typography:
   display:
-    fontFamily: "Archivo, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "clamp(2.75rem, 1.6rem + 4.6vw, 5.25rem)"
-    fontWeight: 650
-    lineHeight: 0.98
-    letterSpacing: "-0.04em"
-  headline:
-    fontFamily: "Archivo, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "clamp(1.375rem, 1.05rem + 1.3vw, 2rem)"
-    fontWeight: 450
-    lineHeight: 1.2
-    letterSpacing: "-0.025em"
+    fontFamily: "Newsreader, Iowan Old Style, Georgia, serif"
+    fontSize: "clamp(3.5rem, 1.9rem + 6.4vw, 6rem)"
+    fontWeight: 400
+    lineHeight: 0.95
+    letterSpacing: "-0.038em"
+  section:
+    fontFamily: "Newsreader, Iowan Old Style, Georgia, serif"
+    fontSize: "clamp(2.375rem, 1.7rem + 2.4vw, 3.5rem)"
+    fontWeight: 400
+    lineHeight: 1.12
+    letterSpacing: "-0.022em"
   title:
-    fontFamily: "Archivo, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "clamp(1.75rem, 1.2rem + 1.8vw, 2.5rem)"
-    fontWeight: 600
-    lineHeight: 1.1
-    letterSpacing: "-0.03em"
-  title-sm:
-    fontFamily: "Archivo, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "clamp(1.5rem, 1.2rem + 1vw, 2rem)"
-    fontWeight: 600
-    lineHeight: 1.1
-    letterSpacing: "-0.03em"
-  body:
-    fontFamily: "Archivo, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "16px"
+    fontFamily: "Newsreader, Iowan Old Style, Georgia, serif"
+    fontSize: "clamp(1.625rem, 1.35rem + 1vw, 2.125rem)"
     fontWeight: 400
-    lineHeight: 1.6
-  body-lg:
-    fontFamily: "Archivo, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "17px"
-    fontWeight: 400
-    lineHeight: 1.55
-  label:
-    fontFamily: "Archivo, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "13px"
+    lineHeight: 1.2
+    letterSpacing: "-0.022em"
+  lead:
+    fontFamily: "Hanken Grotesk, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "clamp(1.1875rem, 1.15rem + 0.15vw, 1.25rem)"
     fontWeight: 400
     lineHeight: 1.5
-  identifier:
-    fontFamily: "Martian Mono, ui-monospace, SFMono-Regular, monospace"
-    fontSize: "12px"
+  body:
+    fontFamily: "Hanken Grotesk, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "1.0625rem"
     fontWeight: 400
-    lineHeight: 1
-    letterSpacing: "-0.01em"
-    fontVariation: "'wdth' 75"
-  numeral:
-    fontFamily: "Martian Mono, ui-monospace, monospace"
-    fontSize: "clamp(2.25rem, 1.5rem + 2.6vw, 3.75rem)"
-    fontWeight: 700
-    lineHeight: 1
-    letterSpacing: "-0.05em"
-    fontFeature: "'tnum' 1"
-    fontVariation: "'wdth' 112.5"
+    lineHeight: 1.6
+  small:
+    fontFamily: "Hanken Grotesk, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "0.9375rem"
+    fontWeight: 400
+    lineHeight: 1.5
+  meta:
+    fontFamily: "Hanken Grotesk, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "0.875rem"
+    fontWeight: 400
+    lineHeight: 1.5
+  console:
+    fontFamily: "Martian Mono, ui-monospace, SFMono-Regular, monospace"
+    fontSize: "0.9375rem"
+    fontWeight: 400
+    lineHeight: 1.65
 rounded:
   segment: "2px"
   key: "4px"
@@ -180,7 +169,7 @@ This language was derived from the direction contract and PRODUCT.md, not from a
 **Key Characteristics:**
 - Cool off-white report paper (graphite in dark) with near-black ink; no gradients, glows or photographic hero.
 - Pass-green is the only saturated colour and is spent only on proof. Red appears only on failed ideas.
-- Archivo carries all prose, headings and labels. Martian Mono carries identifiers and data only: narrow (75% width) for identifiers, widest and heaviest (112.5% width, 700) for livery numerals.
+- Newsreader sets names, headings and figures; Hanken Grotesk sets everything read or clicked; Martian Mono sets the console and keycaps only.
 - Hairline-ruled rows are the default container. Cards are reserved for three objects: screenshot attachments, the trace figure and the command console.
 - One clock drives one load-run moment; everything renders in its passed state with no JS or with reduced motion.
 
@@ -215,25 +204,28 @@ A near-achromatic report palette with one saturated signal that means "proven".
 
 ## Typography
 
-**Display / Body Font:** Archivo (variable, width axis) with ui-sans-serif, system-ui fallback
-**Identifier / Numeral Font:** Martian Mono (variable, width axis) with ui-monospace fallback
+**Newsreader speaks.** Names, headings, big figures. A serif drawn for screens, always at weight 400; its optical-size axis makes it finer as it grows, so size carries the emphasis and weight never has to. Self-hosted, trimmed to that one weight.
 
-**Character:** Archivo is a sturdy report grotesque that sets the voice at every size, tightly tracked in display. Martian Mono has two roles: at its narrowest it sets file names and tags at the same visual weight as the surrounding prose, and at its widest and heaviest it gives the headline figures the look of numbers stencilled on a machine. Archivo replaced Geist during the build after the detector flagged Geist as an overused default.
+**Hanken Grotesk explains.** Everything read or clicked. 400 to read, 500 to act on or to label.
+
+**Martian Mono is typed.** The console and keycaps only.
+
+Chosen in December 2026 by setting six pairings on the live page and by measuring about twenty respected personal sites: most use one characterful face, very few sizes, and regular weight almost everywhere.
 
 ### Hierarchy
-- **Display** (650, fluid 44–84px, 0.98): the name in the run header, and nowhere else.
-- **Headline** (450, fluid 22–32px, 1.2, max 22ch): the one-line thesis under the name. The About lead and contact heading are close siblings (500–600 weight, same scale range).
-- **Title** (600, fluid 28–40px, 1.1): suite headings (Work, Experience, Lab, Environment, About).
-- **Title Small** (600, fluid 24–32px, 1.1): case titles and company names inside a suite.
-- **Body** (400, 16px, 1.6) and **Body Large** (17px, 1.55, max 48–52ch): prose, summaries, descriptions. Step lists run at 15px in ink-secondary, capped at 72ch.
-- **Label** (400–500, 13–15px, sentence case, Archivo): meta lines, table keys, captions, button text. Labels are never mono and never uppercase-tracked.
-- **Identifier** (Martian Mono at 75% width, 11–13px, -0.01em): file names, suite names, @tags, keycaps, tab counts, chart axes, the console.
-- **Numeral** (Martian Mono, 700, 112.5% width, fluid 36–60px, tabular): the three headline assertions and the run totals. A 22px size of the same cut is used inside the trace figure.
+Seven sizes, defined as `--type-*` in `globals.css`. Do not add an eighth in a component.
+- **Display** (56 to 96px): the name, once.
+- **Section** (38 to 56px): section headings and the three headline figures.
+- **Title** (26 to 34px): companies, projects, failed ideas, the thesis, the email address.
+- **Lead** (19 to 20px): summaries and claims in sans, lab names in serif.
+- **Body** (17px), **Small** (15px), **Meta** (14px, the floor for reading text). Keycaps alone use 12px.
 
 ### Named Rules
-**The Mono Means Data Rule.** Mono is only for identifiers, file names and data. A heading, a label or a sentence set in mono is a defect.
+**The Two Weights Rule.** 400 and 500. Nothing on the page is bold.
 
-**The Livery Numeral Rule.** Oversized figures are always Martian Mono at 112.5% width and weight 700 with tabular numerals, and each one carries its source beside it.
+**The First Person Rule.** Newsreader italic (`.voice`) is only for lines in Aditya's own voice: the About opening and "What I learned". It is never general emphasis.
+
+**The Real Punctuation Rule.** Apostrophes are curly in visible copy.
 
 ## Layout
 
@@ -265,14 +257,14 @@ Gently rounded and consistent. Controls are 8px, tags and tabs 6px, attachments 
 
 ### Buttons
 Two weights in one family, confident and plain.
-- **Shape:** gently rounded (8px), 44px minimum height, 18px side padding, 15px Archivo at weight 500.
+- **Shape:** gently rounded (8px), 44px minimum height, 18px side padding, 15px Hanken Grotesk at weight 500.
 - **Primary:** ink fill with paper text ("Download resume"). On hover the fill mixes 14% toward paper.
 - **Secondary:** transparent with a strong hairline border and ink text. On hover it takes a sheet fill and an ink-tertiary border.
 - **Press:** every button squashes to scale(0.97) with the ease-out curve over 160ms.
 - **Focus:** a 2px pass-green outline at a 3px offset, site-wide.
 
 ### Chips
-- **@tag:** a sheet fill with a 1px hairline border, 6px radius, 24px high, set as an identifier (Martian Mono at 75% width, 11.5px) in ink-secondary. Tags are labels and are never interactive.
+- **@tag:** a sheet fill with a 1px hairline border, 6px radius, 28px high, set in Hanken Grotesk at 14px in ink-secondary. Tags are labels and are never interactive.
 - **Proof link:** the same geometry in pass-wash with a pass-rule ring and pass-green text. It is the receipt on an environment row.
 - **Availability pill:** 28px, 14px radius, pass-wash with a pass-rule ring, a 7px pass-green dot and the text "open to internships". It is the only dot on the page because it is a real status flag.
 
@@ -280,7 +272,7 @@ Two weights in one family, confident and plain.
 - **Report row (default):** no fill, and a 1px hairline under each row. A suite's first row sits under a strong hairline.
 - **Mascot:** the page's one character, a blobatar generated from the GitHub handle `adityamittal-dot` with hue locked to 150 so it wears pass-green. Eyes track the pointer through blobatar's gaze layer (travel 3.5, settle 80ms); the body leans toward it on a time-based spring (stiffness 210, damping 26, max 22px shift and 7deg tilt) over a contact shadow that slides with the lean. Layout is cached and read only on scroll or resize. Everything stands down under reduced motion and on touch-only devices, where blobatar's idle breathing and blinking carry it alone.
 - **Coverage matrix (Stack):** skills down the side, the work across the top, a pass-green mark where that work uses the skill, a faint dot where it does not, and a count with a small meter. Hovering tints the row and column. Under 640px each skill lists the work by name. Skills with no public project go to the toolbox list.
-- **Failed-idea card:** 348 by 372px, 22px radius, raised relief. The front holds the bet; hover, focus or a tap turns it to the outcome and the lesson. Each idea appears once. The row glides at 32px a second to the last card and back, pauses under the pointer, has a pause button, and stays still under reduced motion.
+- **Failed-idea card:** 348 by 400px, 22px radius, raised relief. The front holds the bet; hover, focus or a tap turns it to the outcome and the lesson. Each idea appears once. The row glides at 32px a second to the last card and back, pauses under the pointer, has a pause button, and stays still under reduced motion.
 - **Screenshot:** 10px radius, hairline ring and soft shadow, 16:10, scaling to 1.02 on hover. No title bar.
 - **Trace figure:** sheet, 12px radius, hairline inset ring and no cast shadow.
 
@@ -293,7 +285,7 @@ Two weights in one family, confident and plain.
 A 20px (or 28px) circle: a check for passed, three dots in ink for in progress, a cross for failed. Labelled for assistive tech.
 
 ### Headline Assertion Row (signature)
-A three-column ruled row: status mark, livery numeral, then the claim with its source and an evidence link. On hover the numeral turns pass-green and the evidence link nudges down 2px. On narrow screens the numeral stacks above the claim.
+A three-column ruled row: status mark, serif figure, then the claim with its source and an evidence link. On hover the numeral turns pass-green and the evidence link nudges down 2px. On narrow screens the numeral stacks above the claim.
 
 ### Trace Waterfall (signature)
 An SVG figure that draws 96 sequential spans in ink-secondary as a staircase, then the 2 batched spans in pass-green. It plays once on arrival (14ms per span, 240ms ease-out). Illustrative timing is labelled as such.
@@ -310,7 +302,7 @@ One clock: a 160ms tick with a 300ms start. On load the three headline assertion
 - **Do** attach a receipt (number, named fix or link) to every claim, and give every oversized numeral its source.
 - **Do** keep pass-green for proof only: marks, counts, receipts, the focus ring.
 - **Do** use hairline-ruled rows as the container; reach for a card only for an attachment, the trace figure or the console.
-- **Do** set identifiers, file names, @tags, keycaps and counts in Martian Mono at 75% width, and headline figures in Martian Mono at 112.5% width, weight 700, tabular.
+- **Do** use the seven `--type-*` sizes, and let size carry emphasis in serif headings.
 - **Do** check every text token for WCAG AA against both paper and sheet in both themes.
 - **Do** make every animation render its final state without JS and under reduced motion, and drive the load moment from one clock.
 
@@ -321,4 +313,4 @@ One clock: a 160ms tick with a 300ms start. On load the three headline assertion
 - **Don't** wrap content in card stacks; nested cards and bordered tiles for every item break the report.
 - **Don't** add an avatar, portrait, hero glow or dark-by-default "developer" hero.
 - **Don't** animate the command console open or closed, and don't add a second choreographed moment to the load run. The failed-idea row is the one continuous motion.
-- **Don't** introduce fonts other than Archivo and Martian Mono (Geist was removed as an overused default).
+- **Don't** introduce fonts other than Newsreader, Hanken Grotesk and Martian Mono, or weights other than 400 and 500.

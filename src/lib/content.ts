@@ -5,7 +5,7 @@
 export type Status = "passed" | "running" | "failed";
 
 export interface HeadlineAssertion {
-  /** Rendered at livery scale; kept short so it never wraps. */
+  /** Rendered at section size; kept short so it never wraps. */
   numeral: string;
   /** Screen-reader phrasing of the numeral. */
   numeralLabel: string;
@@ -24,8 +24,8 @@ export const HEADLINE_ASSERTIONS: HeadlineAssertion[] = [
     evidence: "#springedge",
   },
   {
-    numeral: "10",
-    numeralLabel: "10",
+    numeral: "11",
+    numeralLabel: "11",
     claim: "Languages Canopy parses in one pass to map a repository down to its call graph.",
     source: "Canopy, 2026",
     evidence: "#canopy",
@@ -59,7 +59,7 @@ export const PROJECTS: Project[] = [
     id: "leadarrives",
     title: "LeadArrives",
     summary:
-      "Sends a test lead through a client's website form every day, follows it to the inbox, and says where it got lost.",
+      "Sends a test lead through a client’s website form every day, follows it to the inbox, and says where it got lost.",
     steps: [
       "Reports each stop separately: page, form, email, automation, arrival",
       "Tests a failed form a second time before it alerts anyone",
@@ -79,9 +79,9 @@ export const PROJECTS: Project[] = [
     summary: "Paste in a GitHub repo and get an explorable map of its architecture.",
     steps: [
       "Maps a repository into modules, files, classes and functions",
-      "Shows each function's source alongside its callers and callees",
-      "Parses 10 languages in one pass with tree-sitter",
-      "Grounds the optional AI chat strictly in that repo's own call graph",
+      "Shows each function’s source alongside its callers and callees",
+      "Parses 11 languages in one pass, ten of them with tree-sitter",
+      "Grounds the optional AI chat strictly in that repo’s own call graph",
     ],
     tags: ["Python", "Django", "tree-sitter", "Gemini API"],
     area: "Dev tooling, AI",
@@ -98,7 +98,7 @@ export const PROJECTS: Project[] = [
       "Explains an uploaded lab-report PDF in plain language",
       "Answers follow-up questions and keeps private notes",
       "Runs Gemini behind a hard-coded JSON schema with explicit anti-diagnosis constraints",
-      "Isolates every user's rows behind JWT auth in Django REST Framework",
+      "Isolates every user’s rows behind JWT auth in Django REST Framework",
     ],
     tags: ["Django", "PostgreSQL", "Gemini API", "React", "TypeScript"],
     area: "AI, health-tech",
@@ -171,7 +171,7 @@ export const ROLES: Role[] = [
     description:
       "I build the integrations that let businesses send SMS and WhatsApp messages from the software they already use.",
     steps: [
-      "Took SpringEdge messaging to 8 platforms (WooCommerce, Magento 2, PrestaShop, ERPNext, Vtiger, Tally and BUSY, n8n and Chrome) by building each integration on that platform's own hooks, queues and settings screens.",
+      "Took SpringEdge messaging to 8 platforms (WooCommerce, Magento 2, PrestaShop, ERPNext, Vtiger, Tally and BUSY, n8n and Chrome) by building each integration on that platform’s own hooks, queues and settings screens.",
       "Released official SDKs for Java, Python, PHP, Laravel and Node.js, four of them on Maven Central, PyPI and Packagist, by testing them against shared cases and a mock API server.",
       "Limited WooCommerce to one message per order event, even after a timeout, by giving WhatsApp sends an idempotency key and never resending when the answer was lost.",
       "Repaired the SpringEdge gateway in the open-source WP SMS plugin, merged upstream with 28 new tests, by moving it from an old HTTP endpoint to the current API over HTTPS.",
@@ -197,7 +197,7 @@ export const ROLES: Role[] = [
       "Genomic-analysis platform and lab-report products: started on test authoring, moved into backend ownership.",
     steps: [
       "Cut a 96-sample analysis page from 96 sequential API calls to 2 by batching the queries.",
-      "Resolved 100+ BLOCKER/HIGH SonarQube findings across Django and React, and wrote the team's first engineering-standards doc.",
+      "Resolved 100+ BLOCKER/HIGH SonarQube findings across Django and React, and wrote the team’s first engineering-standards doc.",
       "Fixed a QuickBooks OAuth token-refresh race in production with row-level database locks, and a load-balancer file bug with an S3 fallback.",
       "Built and migrated the Playwright E2E suite across 7 repositories.",
     ],
@@ -213,7 +213,7 @@ export const ROLES: Role[] = [
     stat: null,
     description: "Client marketing sites, from first prototype to production deploy.",
     steps: [
-      "Built responsive, cross-browser sites in HTML5, SCSS and JavaScript to each client's requirements.",
+      "Built responsive, cross-browser sites in HTML5, SCSS and JavaScript to each client’s requirements.",
       "Was the direct contact for clients on scope, revisions and delivery.",
     ],
   },
@@ -280,7 +280,7 @@ export const FAILED_IDEAS: FailedIdea[] = [
     bet: "An X account could grow by itself on fact-checked posts about dev news and my own commits.",
     outcome:
       "It wrote and published on schedule for over three weeks. The 83 posts I have numbers for got 360 impressions and 1 comment between them.",
-    lesson: "Automation solved posting, which was never the hard part. Nobody follows an account that doesn't talk to anyone.",
+    lesson: "Automation solved posting, which was never the hard part. Nobody follows an account that doesn’t talk to anyone.",
     href: "https://github.com/adityamittal-dot/x-autopilot",
   },
   {
@@ -290,13 +290,13 @@ export const FAILED_IDEAS: FailedIdea[] = [
     bet: "Property brokers lose buyers by replying late, so they would pay for a WhatsApp agent that answers in under a minute, in Hindi, English or Hinglish.",
     outcome:
       "The agent, 35 tests, a landing page and a sales playbook were ready. It never went live and never had a client.",
-    lesson: "I finished the part I enjoy first. What was left was Meta's business verification and meeting brokers in person, and more code couldn't do either.",
+    lesson: "I finished the part I enjoy first. What was left was Meta’s business verification and meeting brokers in person, and more code couldn’t do either.",
   },
   {
     id: "ladderline",
     name: "Ladderline",
     dates: "Oct 2026",
-    bet: "Small US trades miss calls while they're up a ladder. Text the caller back within seconds and let an AI receptionist book the job.",
+    bet: "Small US trades miss calls while they’re up a ladder. Text the caller back within seconds and let an AI receptionist book the job.",
     outcome: "Built and tested, never launched. No pilot customer.",
     lesson: "Selling into a market means its phone rules, carrier registration and time zone come too. I should have priced those in before writing the first webhook.",
   },
@@ -314,14 +314,14 @@ export const FAILED_IDEAS: FailedIdea[] = [
     dates: "Oct 2026",
     bet: "People fall asleep to calm history videos, so a pipeline could make a new three-hour one every night.",
     outcome: "I paused it before the first video went out. The picture search kept pulling in images that had nothing to do with the story.",
-    lesson: "A pipeline that works for one minute of video doesn't simply stretch to three hours. Prove one finished piece before planning a daily schedule.",
+    lesson: "A pipeline that works for one minute of video doesn’t simply stretch to three hours. Prove one finished piece before planning a daily schedule.",
     href: "https://github.com/adityamittal-dot/vidforge",
   },
   {
     id: "your-life-as",
     name: "\u201cYour Life as a\u2026\u201d",
     dates: "Sep 2026",
-    bet: "Narrated days in the life of a samurai's wife or a pyramid builder, painted by AI, one video a day.",
+    bet: "Narrated days in the life of a samurai’s wife or a pyramid builder, painted by AI, one video a day.",
     outcome: "I dropped the format after five days, when search data pointed to anime theory instead. That channel became lorevid.",
     lesson: "Check what people search for before building, not after. Keeping the engine separate from the subject is what made the switch cheap.",
     href: "https://github.com/adityamittal-dot/lorevid/tree/main/archive/history",
@@ -354,7 +354,7 @@ export interface CoverageRow {
  */
 export const COVERAGE: { layer: string; rows: CoverageRow[] }[] = [
   {
-    layer: "frontend",
+    layer: "Frontend",
     rows: [
       { skill: "React", in: ["leadarrives", "medvault", "nexdev", "portfolio"] },
       { skill: "TypeScript", in: ["springedge", "leadarrives", "medvault", "portfolio"] },
@@ -366,7 +366,7 @@ export const COVERAGE: { layer: string; rows: CoverageRow[] }[] = [
     ],
   },
   {
-    layer: "backend",
+    layer: "Backend",
     rows: [
       { skill: "Python", in: ["springedge", "medvault", "canopy", "lorevid"] },
       { skill: "Django", in: ["medvault", "canopy"] },
@@ -378,7 +378,7 @@ export const COVERAGE: { layer: string; rows: CoverageRow[] }[] = [
     ],
   },
   {
-    layer: "ai",
+    layer: "AI",
     rows: [
       { skill: "Gemini API", in: ["medvault", "canopy"] },
       { skill: "Schema-constrained output", in: ["medvault"] },
@@ -390,7 +390,7 @@ export const COVERAGE: { layer: string; rows: CoverageRow[] }[] = [
     ],
   },
   {
-    layer: "data",
+    layer: "Data",
     rows: [
       { skill: "PostgreSQL", in: ["medvault"] },
       { skill: "MongoDB", in: ["nexdev"] },
@@ -398,7 +398,7 @@ export const COVERAGE: { layer: string; rows: CoverageRow[] }[] = [
     ],
   },
   {
-    layer: "infra",
+    layer: "Infrastructure",
     rows: [
       { skill: "Docker", in: ["springedge", "nexdev"] },
       { skill: "Cloudflare Workers", in: ["leadarrives"] },
@@ -410,7 +410,7 @@ export const COVERAGE: { layer: string; rows: CoverageRow[] }[] = [
     ],
   },
   {
-    layer: "quality",
+    layer: "Quality",
     rows: [
       { skill: "Zod validation", in: ["nexdev"] },
       { skill: "WCAG AA, reduced motion", in: ["portfolio"] },
@@ -420,19 +420,19 @@ export const COVERAGE: { layer: string; rows: CoverageRow[] }[] = [
 
 /** Studied and practised, and queued for upcoming projects: nothing public on this page uses them yet. */
 export const TOOLBOX: { group: string; tools: string[] }[] = [
-  { group: "languages", tools: ["C/C++", "SQL"] },
-  { group: "frontend", tools: ["shadcn/ui", "Tailwind", "SCSS", "EJS"] },
-  { group: "backend", tools: ["OAuth 2.0", "Temporal"] },
-  { group: "ai", tools: ["Claude API", "Model Context Protocol"] },
-  { group: "testing", tools: ["Playwright E2E", "SonarQube", "Sentry", "Visual regression"] },
+  { group: "Languages", tools: ["C/C++", "SQL"] },
+  { group: "Frontend", tools: ["shadcn/ui", "Tailwind", "SCSS", "EJS"] },
+  { group: "Backend", tools: ["OAuth 2.0", "Temporal"] },
+  { group: "AI", tools: ["Claude API", "Model Context Protocol"] },
+  { group: "Testing", tools: ["Playwright E2E", "SonarQube", "Sentry", "Visual regression"] },
   {
-    group: "aws",
+    group: "AWS",
     tools: [
       "S3", "Lambda", "RDS", "EC2", "IAM", "CloudWatch", "EKS", "ECS", "CloudFront", "SQS", "SNS",
       "DynamoDB", "API Gateway", "VPC", "ELB", "CloudFormation", "CDK", "Secrets Manager", "Parameter Store",
     ],
   },
-  { group: "devops", tools: ["Kubernetes", "Terraform", "Docker Compose", "CI/CD", "npm workspaces", "Postman", "Linux/Bash"] },
+  { group: "DevOps", tools: ["Kubernetes", "Terraform", "Docker Compose", "CI/CD", "npm workspaces", "Postman", "Linux/Bash"] },
 ];
 
 export const AI_PRACTICE: { title: string; body: string }[] = [

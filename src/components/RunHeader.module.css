@@ -31,7 +31,7 @@
   flex-wrap: wrap;
   gap: 8px 16px;
   margin-top: 24px;
-  font-size: 14px;
+  font-size: var(--type-meta);
   color: var(--ink-3);
 }
 
@@ -61,26 +61,26 @@
 }
 
 .name {
-  font-size: clamp(2.75rem, 1.6rem + 4.6vw, 5.25rem);
-  line-height: 0.98;
-  letter-spacing: -0.04em;
-  font-weight: 650;
+  font-size: var(--type-display);
+  line-height: 0.95;
+  letter-spacing: -0.038em;
+  /* The A starts inside its box; pull it onto the text edge. */
+  margin-left: -0.02em;
 }
 
 .thesis {
-  margin-top: 16px;
-  max-width: 22ch;
-  font-size: clamp(1.375rem, 1.05rem + 1.3vw, 2rem);
+  margin-top: 20px;
+  max-width: 24ch;
+  font-size: var(--type-title);
   line-height: 1.2;
-  letter-spacing: -0.025em;
+  text-wrap: balance;
   color: var(--ink);
-  font-weight: 450;
 }
 
 .sub {
   margin-top: 16px;
   max-width: 48ch;
-  font-size: 17px;
+  font-size: var(--type-body);
   line-height: 1.6;
   color: var(--ink-2);
 }
@@ -125,14 +125,13 @@
 }
 
 .numeral {
-  font-family: var(--font-numeral);
-  font-variation-settings: "wdth" 112.5;
-  font-weight: 700;
-  font-size: clamp(2.25rem, 1.5rem + 2.6vw, 3.75rem);
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-variant-numeric: lining-nums;
+  letter-spacing: -0.03em;
+  font-size: var(--type-section);
   line-height: 1;
-  letter-spacing: -0.05em;
   white-space: nowrap;
-  font-variant-numeric: tabular-nums;
 }
 
 .claim {
@@ -140,25 +139,23 @@
   flex-direction: column;
   gap: 6px;
   max-width: 56ch;
-  font-size: clamp(1rem, 0.94rem + 0.3vw, 1.1875rem);
+  font-size: var(--type-lead);
   line-height: 1.45;
-  letter-spacing: -0.01em;
 }
 
 .source {
   display: inline-flex;
   align-items: center;
   gap: 12px;
-  font-size: 13px;
+  font-size: var(--type-meta);
   color: var(--ink-3);
-  letter-spacing: 0;
 }
 
 .evidence {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  font-size: 13px;
+  font-size: var(--type-meta);
   color: var(--ink-3);
   transition: color 150ms ease, transform 200ms var(--ease-out);
 }

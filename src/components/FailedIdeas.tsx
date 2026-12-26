@@ -122,7 +122,7 @@ export default function FailedIdeas() {
             <h4>What happened</h4>
             <p>{idea.outcome}</p>
             <h4>What I learned</h4>
-            <p className={styles.lesson}>{idea.lesson}</p>
+            <p className={`voice ${styles.lesson}`}>{idea.lesson}</p>
             {idea.href && (
               <a
                 href={idea.href}

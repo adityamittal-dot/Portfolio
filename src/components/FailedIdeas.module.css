@@ -12,7 +12,7 @@
 
 .intro {
   max-width: 56ch;
-  font-size: 17px;
+  font-size: var(--type-body);
   line-height: 1.55;
   color: var(--ink-2);
 }
@@ -29,7 +29,7 @@
   border-radius: 20px;
   background: var(--bg);
   box-shadow: var(--relief-sm);
-  font-size: 14px;
+  font-size: var(--type-meta);
   font-weight: 500;
   cursor: pointer;
   transition: box-shadow 160ms ease;
@@ -61,7 +61,7 @@
 .card {
   flex: none;
   width: min(348px, 82vw);
-  height: 372px;
+  height: 400px;
   border-radius: 22px;
   perspective: 1400px;
   scroll-margin-inline: var(--gutter);
@@ -112,19 +112,18 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  font-size: 14px;
+  font-size: var(--type-meta);
   color: var(--ink-3);
 }
 
 .name {
   margin-top: 22px;
-  font-size: 26px;
-  letter-spacing: -0.03em;
+  font-size: var(--type-title);
 }
 
 .bet {
   margin-top: 12px;
-  font-size: 16px;
+  font-size: var(--type-body);
   line-height: 1.5;
   color: var(--ink-2);
 }
@@ -134,23 +133,24 @@
   align-items: center;
   gap: 8px;
   margin-top: auto;
-  font-size: 14px;
+  font-size: var(--type-meta);
   font-weight: 500;
 }
 
 .back h4 {
-  font-size: 14px;
-  letter-spacing: -0.005em;
+  font-size: var(--type-meta);
 }
 
 .back p {
   margin: 6px 0 18px;
-  font-size: 15px;
+  font-size: var(--type-small);
   line-height: 1.5;
   color: var(--ink-2);
 }
 
 .back .lesson {
+  font-size: 1.125rem;
+  line-height: 1.4;
   margin-bottom: 0;
   color: var(--ink);
 }
@@ -162,7 +162,7 @@
   gap: 5px;
   min-height: 32px;
   margin-top: auto;
-  font-size: 14px;
+  font-size: var(--type-meta);
   font-weight: 500;
   text-decoration-color: var(--rule-strong);
 }
